@@ -970,7 +970,7 @@ h1 .ry-on{opacity:1;color:#8C94A7;-webkit-text-fill-color:#8C94A7}
 .qa-tile[data-qa=health] svg{width:28px;height:28px}
 @media (max-height:700px){.qa-tile,.qa-tile.primary{min-height:80px;gap:8px}.qa-tile svg{width:26px;height:26px}}
 /* ---------- Log training ---------- */
-.screen.lt{padding:max(calc(env(safe-area-inset-top,0px) + 6px),56px) 0 0;gap:0}
+.screen.lt{padding:max(calc(env(safe-area-inset-top,0px) + 16px),56px) 0 0;gap:0}   /* +10 px: buttons and badges clear of the blurred strip under the status bar (Ivan, 21 Dec) */
 .lt-top{display:flex;align-items:center;gap:10px;padding:0 18px 12px}
 .lt-back{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--ryse-white);display:grid;place-items:center;cursor:pointer}
 .lt-back svg{width:20px;height:20px}
@@ -3821,7 +3821,7 @@ html[data-theme=light][data-view=prof] .sheet:not(.sx):not(#sh-cal) .proto butto
 html[data-theme=light][data-view=prof] .sheet:not(.sx):not(#sh-cal) .proto button[aria-pressed=true]{background:#0E1524!important;color:#fff!important}
 /* ===== Notifications (Design V1, approved 19 Dec 2026) ===== */
 /* in-app banner: white with anthracite text in the dark app, anthracite in the light app */
-.nbx{position:absolute;z-index:45;left:10px;right:10px;top:calc(max(calc(env(safe-area-inset-top,0px) + 6px),48px) + 4px);display:grid;grid-template-columns:38px 1fr auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:24px;background:#F5F7FB;color:#14161B;border:1px solid rgba(255,255,255,.6);box-shadow:0 16px 44px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.25);opacity:0;transform:translateY(-130%);transition:transform .45s cubic-bezier(.2,.9,.25,1),opacity .3s;pointer-events:none;cursor:pointer;touch-action:none}
+.nbx{position:absolute;z-index:45;left:10px;right:10px;top:max(calc(env(safe-area-inset-top,0px) + 16px),52px);display:grid;grid-template-columns:38px 1fr auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:24px;background:#F5F7FB;color:#14161B;border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;transform:translateY(-160%);transition:transform .45s cubic-bezier(.2,.9,.25,1),opacity .3s;pointer-events:none;cursor:pointer;touch-action:none}
 .nbx.on{opacity:1;transform:none;pointer-events:auto}
 .nbx .ic{grid-column:1;grid-row:1/3;width:38px;height:38px;border-radius:10px;background:#0A0B0D;display:grid;place-items:center;overflow:hidden}.nbx .ic img{width:100%;height:100%;object-fit:cover}
 .nbx b{grid-column:2;grid-row:1;font:700 14.5px/1.25 var(--font-body);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3833,16 +3833,16 @@ html[data-theme=light][data-view=prof] .nbx>span:not(.ic){color:rgba(235,238,245
 /* bell on the Club video screen (replaces search there) */
 .cv-bell{position:relative;width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--s-line);background:var(--s-card);color:var(--s-text);display:grid;place-items:center;cursor:pointer;padding:0}
 .cv-bell svg{width:20px;height:20px}.cv-bell.z{color:var(--s-mut)}
-.cv-bell i{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2F6BFF;color:#fff;font:700 11px/20px var(--font-body);font-style:normal;text-align:center}
+.cv-bell i{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2F6BFF;color:#fff;font:700 11px/20px var(--font-body);font-style:normal;text-align:center}
 /* Notification Center */
 .nc-all{border:0;background:none;color:#6F98FF;font:600 13px/1 var(--font-body);padding:8px 2px;cursor:pointer;white-space:nowrap}.nc-all:disabled{color:var(--s-faint)}
-.nc-f{display:flex;gap:8px;overflow-x:auto;margin:2px -20px 14px;padding:0 20px;scrollbar-width:none}.nc-f::-webkit-scrollbar{display:none}
+.nc-f{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;margin:2px 0 14px;padding:0;max-width:100%;scrollbar-width:none;touch-action:pan-x}.nc-f::-webkit-scrollbar{display:none}
 .nc-f button{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--s-line);background:var(--s-card);color:var(--s-mut);font:600 13px/1 var(--font-body);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .nc-f button[aria-pressed=true]{background:#F5F7FB;color:#0A0B0D;border-color:#F5F7FB}
 html[data-theme=light] .nc-f button[aria-pressed=true]{background:#14161B;color:#fff;border-color:#14161B}
 .nc-f i{min-width:18px;height:18px;border-radius:9px;background:#2F6BFF;color:#fff;font:700 10.5px/18px var(--font-body);font-style:normal;text-align:center;padding:0 4px}
 .nc-g{font:600 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--s-faint);margin:18px 2px 10px}
-.nc-i{position:relative;display:grid;grid-template-columns:38px 1fr;gap:12px;padding:14px 16px;border-radius:20px;background:var(--s-card);border:1px solid var(--s-line);margin-bottom:9px;cursor:pointer}
+.nc-i{touch-action:pan-y;max-width:100%;box-sizing:border-box;position:relative;display:grid;grid-template-columns:38px 1fr;gap:12px;padding:14px 16px;border-radius:20px;background:var(--s-card);border:1px solid var(--s-line);margin-bottom:9px;cursor:pointer}
 .nc-i .ic{width:38px;height:38px;border-radius:12px;background:rgba(47,107,255,.12);color:#6F98FF;display:grid;place-items:center}.nc-i .ic svg{width:19px;height:19px}
 .nc-i b{display:block;font:600 15px/1.25 var(--font-body);color:var(--s-text);padding-right:14px}
 .nc-i p{margin:4px 0 0;font:500 13.5px/1.4 var(--font-body);color:var(--s-mut)}
@@ -3852,6 +3852,7 @@ html[data-theme=light] .nc-i .ac{background:#14161B;color:#fff}
 .nc-i .dt{position:absolute;top:16px;right:16px;width:8px;height:8px;border-radius:50%;background:#2F6BFF}
 .nc-i.rd .dt{display:none}.nc-i.rd b{font-weight:500}
 .nc-e{padding:40px 10px;text-align:center;color:var(--s-mut);font:500 14px/1.4 var(--font-body)}
+#st-body,#s21{overflow-x:hidden;overscroll-behavior-x:none}
 /* Notification settings */
 .nx-sum{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(47,107,255,.2),rgba(47,107,255,.06));border:1px solid rgba(111,152,255,.3);margin-bottom:10px}
 .nx-sum .t{flex:1;min-width:0}.nx-sum b{display:block;font:700 16px/1.2 var(--font-body);color:var(--s-text)}.nx-sum small{display:block;margin-top:4px;font:500 13px/1.3 var(--font-body);color:var(--s-mut)}
@@ -7510,6 +7511,19 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
     b.addEventListener('touchmove',function(ev){ if(y0!=null&&ev.touches[0].clientY-y0<-18){ y0=null; nxBannerOff() } },{passive:true});
     b.addEventListener('click',function(){ nxBannerOff(); var a=nbAct; nbAct=null; if(a) setTimeout(a,200) }) })();
   window.ryseBanner=nxBanner;
+
+  /* Coming back to the app (Ivan, 21 Dec): after leaving RYSEON it always reopens on Home, refreshed and scrolled to the top. */
+  (function(){ var hiddenAt=0;
+    document.addEventListener('visibilitychange',function(){ if(document.hidden){ hiddenAt=Date.now(); return } if(!hiddenAt||Date.now()-hiddenAt<800) return; hiddenAt=0;
+      var cur=document.querySelector('.screen:not(.is-hidden)'); if(!cur||!/^s(1[7-9]|2\d)$/.test(cur.id)) return;   /* only inside the app, never during onboarding */
+      try{ closeSheet(true) }catch(_){} try{ nxBannerOff() }catch(_){} try{ if(window.ryseQA) window.ryseQA(false) }catch(_){}
+      if(cur.id!=='s17') window.ryseGo('s17');
+      setTimeout(function(){ var t=document.querySelector('#hnav-tabs [data-tab="home"]'); if(t&&t.getAttribute('aria-current')!=='page') t.click();
+        try{ renderHome() }catch(_){}
+        ['pane-home','pane-prog','pane-ryseon','pane-prof','st-body'].forEach(function(id){ var p=$(id); if(p) p.scrollTop=0 });
+        document.querySelectorAll('#s17 .pane, #s17 [class*="scroll"]').forEach(function(p){ p.scrollTop=0 });
+        var s17=$('s17'); if(s17) s17.scrollTop=0 },60) });
+  })();
   var nxShown=false, prevNxE=window.ryseOnEnter;
   window.ryseOnEnter=function(to){ if(prevNxE) prevNxE(to); if(!to||to.id!=='s17'||nxShown) return; if(!(nxS().push)) return; nxShown=true;
     setTimeout(function(){ var s=$('s17'); if(!s||s.classList.contains('is-hidden')) return; var hr=new Date().getHours(), m=new Date().getMinutes();
