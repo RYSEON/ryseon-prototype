@@ -10,7 +10,7 @@
 | `catalog.json` | The notification catalogue. For each notification it lists the rule ID, settings category, priority, surfaces, privacy, quiet-hours behaviour, English template, actions and deep link. It also holds the Live Activities and the 15 settings categories. |
 | `README.md` | This document: behaviour, visual rules, the delivery engine and platform notes. |
 
-**Prototype:** https://sportynx.github.io/sportynx-ryse-prototype-/ (source `src/prototype.html`, search for `Notifications (Design V1`).
+**Prototype:** https://ryseon.github.io/ryseon-prototype/ (source `src/prototype.html`, search for `Notifications (Design V1`).
 
 ---
 
@@ -46,7 +46,7 @@
 
 - Background: `#03050A` / `#060B18`
 - Cards: anthracite `#0B0C10` to `#14161B`
-- Accent: SportynX blue `#2F6BFF`; light blue `#6F98FF` / `#9DB8FF`
+- Accent: RYSEON blue `#2F6BFF`; light blue `#6F98FF` / `#9DB8FF`
 - Text: `#F5F7FB`; grey text `#B8C0CF`
 - Red: only for genuine warnings
 - Fonts: Archivo for numbers and uppercase titles, Manrope for everything else
