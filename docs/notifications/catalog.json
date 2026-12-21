@@ -1,0 +1,850 @@
+{
+  "version": "1.0",
+  "approved": "2026-12-19",
+  "priorities": {
+    "P0": "safety / account security",
+    "P1": "real schedule change, match day",
+    "P2": "club & coach tasks, live content",
+    "P3": "intelligence, briefing, plans",
+    "P4": "routine logs & check-ins",
+    "P5": "education, motivation, achievements"
+  },
+  "dailyCapRoutine": 4,
+  "quietHours": {
+    "start": "22:00",
+    "end": "07:00"
+  },
+  "frequency": {
+    "essential": "P0–P2 only",
+    "balanced": "P0–P2 + up to 4 routine (P3–P5) a day",
+    "everything": "all, still grouped and never in quiet hours"
+  },
+  "notifications": [
+    {
+      "id": "N01",
+      "ruleId": "training.log.missing",
+      "settingsCategory": "train",
+      "settingsCategoryName": "Training & Development",
+      "priority": "P4",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "How was your training today, {firstName}?",
+          "body": "Log your session when you’re ready.",
+          "actions": [
+            "Log training"
+          ]
+        }
+      },
+      "deepLink": "ryseon://log/training",
+      "skipIf": "session logged or cancelled"
+    },
+    {
+      "id": "N02",
+      "ruleId": "training.individual.weekly",
+      "settingsCategory": "train",
+      "settingsCategoryName": "Training & Development",
+      "priority": "P3",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Your individual plan",
+          "body": "Review your individual training plan for this week.",
+          "actions": [
+            "Review plan"
+          ]
+        }
+      },
+      "deepLink": "ryseon://plan/individual",
+      "skipIf": null
+    },
+    {
+      "id": "N03",
+      "ruleId": "training.strength.next",
+      "settingsCategory": "train",
+      "settingsCategoryName": "Training & Development",
+      "priority": "P3",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Strength & conditioning",
+          "body": "Review your next planned strength session.",
+          "actions": [
+            "Open plan"
+          ]
+        }
+      },
+      "deepLink": "ryseon://plan/strength",
+      "skipIf": null
+    },
+    {
+      "id": "N04",
+      "ruleId": "training.technical.goal",
+      "settingsCategory": "train",
+      "settingsCategoryName": "Training & Development",
+      "priority": "P3",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Technical development",
+          "body": "Your ball-control goal is in your development plan. Review your next exercise.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://plan/technical",
+      "skipIf": null
+    },
+    {
+      "id": "N05",
+      "ruleId": "hydration.check",
+      "settingsCategory": "hyd",
+      "settingsCategoryName": "Hydration",
+      "priority": "P4",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "expanded_card",
+        "in_app_banner",
+        "lock_screen_widget",
+        "notification_center",
+        "push",
+        "watch"
+      ],
+      "template": {
+        "en": {
+          "title": "Time for a hydration check, {firstName}.",
+          "body": "{litres} L logged so far today.",
+          "actions": [
+            "+250 ml",
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://log/water",
+      "skipIf": "water already logged in the last 2 h or daily goal reached"
+    },
+    {
+      "id": "N06",
+      "ruleId": "nutrition.log.missing",
+      "settingsCategory": "nut",
+      "settingsCategoryName": "Nutrition",
+      "priority": "P4",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Your meal log",
+          "body": "Would you like to update your meal log?",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://nutrition",
+      "skipIf": "meal logged"
+    },
+    {
+      "id": "N07",
+      "ruleId": "sleep.log.missing",
+      "settingsCategory": "sleep",
+      "settingsCategoryName": "Sleep",
+      "priority": "P4",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Good morning, {firstName}!",
+          "body": "How did you sleep?",
+          "actions": [
+            "Log sleep"
+          ]
+        }
+      },
+      "deepLink": "ryseon://log/sleep",
+      "skipIf": "sleep synced from Apple Health / Health Connect or logged"
+    },
+    {
+      "id": "N08",
+      "ruleId": "recovery.after.session",
+      "settingsCategory": "health",
+      "settingsCategoryName": "Health & Recovery",
+      "priority": "P3",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "generic_when_locked",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push",
+        "watch_generic"
+      ],
+      "template": {
+        "en": {
+          "title": "Recovery",
+          "body": "Check your recovery plan after today’s session.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://recovery",
+      "skipIf": null
+    },
+    {
+      "id": "N09",
+      "ruleId": "wellness.checkin",
+      "settingsCategory": "well",
+      "settingsCategoryName": "Wellness",
+      "priority": "P4",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Daily check-in",
+          "body": "How are you feeling today?",
+          "actions": [
+            "Check in"
+          ]
+        }
+      },
+      "deepLink": "ryseon://wellness",
+      "skipIf": null
+    },
+    {
+      "id": "N10",
+      "ruleId": "health.checkin",
+      "settingsCategory": "health",
+      "settingsCategoryName": "Health & Recovery",
+      "priority": "P0-P4",
+      "countsAgainstDailyCap": false,
+      "quietHours": "deliver",
+      "privacy": "generic_when_locked",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push",
+        "watch_generic"
+      ],
+      "template": {
+        "en": {
+          "title": "Health check-in",
+          "body": "You have a health check-in ready.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://health/checkin",
+      "skipIf": null
+    },
+    {
+      "id": "N11",
+      "ruleId": "calendar.batch.added",
+      "settingsCategory": "cal",
+      "settingsCategoryName": "Calendar & Match Day",
+      "priority": "P1-P2",
+      "countsAgainstDailyCap": false,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "lock_screen_widget",
+        "notification_center",
+        "push",
+        "watch"
+      ],
+      "template": {
+        "en": {
+          "title": "Schedule update",
+          "body": "{count} new events have been added to your calendar.",
+          "actions": [
+            "Review"
+          ]
+        }
+      },
+      "deepLink": "ryseon://calendar",
+      "skipIf": null
+    },
+    {
+      "id": "N12",
+      "ruleId": "match.upcoming",
+      "settingsCategory": "cal",
+      "settingsCategoryName": "Calendar & Match Day",
+      "priority": "P1-P2",
+      "countsAgainstDailyCap": false,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "dynamic_island",
+        "in_app_banner",
+        "live_activity",
+        "notification_center",
+        "push",
+        "watch",
+        "widget"
+      ],
+      "template": {
+        "en": {
+          "title": "Match day",
+          "body": "Your match starts at {localTime}. Review your schedule.",
+          "actions": [
+            "View plan"
+          ]
+        }
+      },
+      "deepLink": "ryseon://match/{id}",
+      "skipIf": null
+    },
+    {
+      "id": "N13",
+      "ruleId": "club.update",
+      "settingsCategory": "club",
+      "settingsCategoryName": "Club & Coach",
+      "priority": "P1-P2",
+      "countsAgainstDailyCap": false,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "{club}",
+          "body": "You have a new update from your club.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://club",
+      "skipIf": null
+    },
+    {
+      "id": "N14",
+      "ruleId": "coach.task.assigned",
+      "settingsCategory": "club",
+      "settingsCategoryName": "Club & Coach",
+      "priority": "P2-P3",
+      "countsAgainstDailyCap": false,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "New task from your coach",
+          "body": "Your coach has assigned a new development task.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://coach/task/{id}",
+      "skipIf": null
+    },
+    {
+      "id": "N15",
+      "ruleId": "video.assignment",
+      "settingsCategory": "video",
+      "settingsCategoryName": "Video & Education",
+      "priority": "P2-P5",
+      "countsAgainstDailyCap": false,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "expanded_card",
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "New club video assignment",
+          "body": "{title} · {count} clips · due {dueLocal}",
+          "actions": [
+            "Watch"
+          ]
+        }
+      },
+      "deepLink": "ryseon://cv/{folderId}",
+      "skipIf": null
+    },
+    {
+      "id": "N16",
+      "ruleId": "favorite.new",
+      "settingsCategory": "fav",
+      "settingsCategoryName": "Favorite Players",
+      "priority": "P5",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "New from {player}",
+          "body": "New learning content is available for your favorite player.",
+          "actions": [
+            "Watch"
+          ]
+        }
+      },
+      "deepLink": "ryseon://ryseon/favorites",
+      "skipIf": null
+    },
+    {
+      "id": "N17",
+      "ruleId": "goals.review",
+      "settingsCategory": "int",
+      "settingsCategoryName": "RYSEON Intelligence",
+      "priority": "P3",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Your goals",
+          "body": "Review your development goals for the week.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://goals",
+      "skipIf": null
+    },
+    {
+      "id": "N18",
+      "ruleId": "performance.ready",
+      "settingsCategory": "int",
+      "settingsCategoryName": "RYSEON Intelligence",
+      "priority": "P3",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Performance analysis",
+          "body": "Your latest performance analysis is ready.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://progress",
+      "skipIf": null
+    },
+    {
+      "id": "N19",
+      "ruleId": "progress.milestone",
+      "settingsCategory": "mot",
+      "settingsCategoryName": "Motivation & Achievements",
+      "priority": "P5",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Progress",
+          "body": "You’ve made progress toward your development goal.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://progress",
+      "skipIf": null
+    },
+    {
+      "id": "N20",
+      "ruleId": "mental.routine",
+      "settingsCategory": "well",
+      "settingsCategoryName": "Wellness",
+      "priority": "P4-P5",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Mental preparation",
+          "body": "Take a moment to review your mental preparation routine.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://ryseon/mental",
+      "skipIf": null
+    },
+    {
+      "id": "N21",
+      "ruleId": "motivation.plan",
+      "settingsCategory": "mot",
+      "settingsCategoryName": "Motivation & Achievements",
+      "priority": "P5",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Small steps matter",
+          "body": "Review your plan when you’re ready.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://plan",
+      "skipIf": null
+    },
+    {
+      "id": "N22",
+      "ruleId": "briefing.morning",
+      "settingsCategory": "brief",
+      "settingsCategoryName": "Daily Briefing",
+      "priority": "P3-P4",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "expanded_card",
+        "in_app_banner",
+        "lock_screen_widget",
+        "notification_center",
+        "push",
+        "watch"
+      ],
+      "template": {
+        "en": {
+          "title": "Good morning, {firstName}",
+          "body": "Here’s your day.",
+          "actions": [
+            "Open briefing"
+          ]
+        }
+      },
+      "deepLink": "ryseon://briefing/morning",
+      "skipIf": null
+    },
+    {
+      "id": "N22e",
+      "ruleId": "briefing.evening",
+      "settingsCategory": "brief",
+      "settingsCategoryName": "Daily Briefing",
+      "priority": "P3-P4",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Evening review",
+          "body": "{done} of {total} logs done · Sleep plan {sleepPlan}",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://briefing/evening",
+      "skipIf": null
+    },
+    {
+      "id": "N23",
+      "ruleId": "review.weekly",
+      "settingsCategory": "rev",
+      "settingsCategoryName": "Weekly & Monthly Reviews",
+      "priority": "P3",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Weekly review",
+          "body": "Your weekly development review is ready.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://review/week",
+      "skipIf": null
+    },
+    {
+      "id": "N24",
+      "ruleId": "platform.sync",
+      "settingsCategory": "plat",
+      "settingsCategoryName": "Platform & Integrations",
+      "priority": "P2-P4",
+      "countsAgainstDailyCap": false,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Sync needs attention",
+          "body": "Your calendar sync needs attention.",
+          "actions": [
+            "Open settings"
+          ]
+        }
+      },
+      "deepLink": "ryseon://settings/integrations",
+      "skipIf": null
+    },
+    {
+      "id": "N25",
+      "ruleId": "account.security",
+      "settingsCategory": "account",
+      "settingsCategoryName": "Account & security (always on)",
+      "priority": "P0-P3",
+      "countsAgainstDailyCap": false,
+      "quietHours": "deliver",
+      "privacy": "standard",
+      "surfaces": [
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Account",
+          "body": "There’s an update to your account.",
+          "actions": [
+            "Open"
+          ]
+        }
+      },
+      "deepLink": "ryseon://settings/account",
+      "skipIf": null
+    },
+    {
+      "id": "X01",
+      "ruleId": "sleep.winddown",
+      "settingsCategory": "sleep",
+      "settingsCategoryName": "Sleep",
+      "priority": "P3",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "expanded_card",
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Time to wind down, {firstName}",
+          "body": "Sleep plan {sleepPlan}. Put your screens to rest so your body is ready for sleep.",
+          "actions": [
+            "Athlete meditation · 10 min",
+            "Read · 15 min"
+          ]
+        }
+      },
+      "deepLink": "ryseon://winddown",
+      "skipIf": "athlete asleep, in training or quiet hours already started"
+    },
+    {
+      "id": "X02",
+      "ruleId": "wellness.screentime",
+      "settingsCategory": "well",
+      "settingsCategoryName": "Wellness",
+      "priority": "P3",
+      "countsAgainstDailyCap": true,
+      "quietHours": "hold_until_07:00",
+      "privacy": "standard",
+      "surfaces": [
+        "expanded_card",
+        "in_app_banner",
+        "notification_center",
+        "push"
+      ],
+      "template": {
+        "en": {
+          "title": "Screen break, {firstName}?",
+          "body": "{screenTime} on screens today. A short break now helps tomorrow’s session.",
+          "actions": [
+            "Start 15-min break",
+            "Later"
+          ]
+        }
+      },
+      "deepLink": "ryseon://screenbreak",
+      "skipIf": "no Screen Time permission, training/match/school hours"
+    }
+  ],
+  "liveActivities": [
+    {
+      "id": "LA01",
+      "name": "Training live",
+      "start": "planned training session starts (user confirms)",
+      "end": "session ends or 8 h limit",
+      "content": [
+        "elapsed time",
+        "session title",
+        "phase bar (warm-up, possession, sprints, cool-down)"
+      ],
+      "surfaces": [
+        "lock_screen",
+        "dynamic_island_compact",
+        "dynamic_island_minimal",
+        "dynamic_island_expanded",
+        "always_on",
+        "android_live_update",
+        "watch_smart_stack"
+      ]
+    },
+    {
+      "id": "LA02",
+      "name": "Match day",
+      "start": "≈ 4 h before a confirmed kick-off",
+      "end": "kick-off + 15 min",
+      "content": [
+        "countdown to kick-off",
+        "opponent",
+        "next step (meal, hydrate, arrive, warm-up)"
+      ],
+      "surfaces": [
+        "lock_screen",
+        "dynamic_island_compact",
+        "dynamic_island_minimal",
+        "dynamic_island_expanded",
+        "always_on",
+        "android_live_update",
+        "watch_smart_stack"
+      ]
+    },
+    {
+      "id": "LA03",
+      "name": "Rehab session",
+      "start": "athlete starts a prescribed rehab session",
+      "end": "session ends",
+      "content": [
+        "exercise timer",
+        "exercise n of m",
+        "phase bar"
+      ],
+      "surfaces": [
+        "lock_screen",
+        "dynamic_island",
+        "always_on",
+        "android_live_update"
+      ],
+      "privacy": "no injury details on the card"
+    }
+  ],
+  "settingsCategories": {
+    "train": "Training & Development",
+    "health": "Health & Recovery",
+    "hyd": "Hydration",
+    "nut": "Nutrition",
+    "sleep": "Sleep",
+    "well": "Wellness",
+    "club": "Club & Coach",
+    "cal": "Calendar & Match Day",
+    "video": "Video & Education",
+    "fav": "Favorite Players",
+    "int": "RYSEON Intelligence",
+    "brief": "Daily Briefing",
+    "rev": "Weekly & Monthly Reviews",
+    "mot": "Motivation & Achievements",
+    "plat": "Platform & Integrations",
+    "account": "Account & security (always on)"
+  }
+}
