@@ -29,7 +29,7 @@ img{max-width:100%}[hidden]{display:none!important}
   fit(); addEventListener('resize',fit); addEventListener('orientationchange',function(){ setTimeout(fit,250) }) })();
 /* Update gate (Ivan, 24 Oct): the version check starts at the very first byte, while the app downloads behind the loading screen.
    When the app is ready and a newer build is live, it reloads straight from the loading screen — the old first screen never shows. */
-(function(){ var B='1795901430'; window.__ryseB=B;
+(function(){ var B='1797844302'; window.__ryseB=B;
   var ver=window.fetch?fetch('version.json?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){return v&&v.b}).catch(function(){return null}):Promise.resolve(null);
   window.__ryseGate=function(cb){ var fired=false; function go(){ if(!fired){ fired=true; cb() } } setTimeout(go,1500);
     ver.then(function(nb){ if(fired) return; if(nb&&nb!==B){ var k='ryse-upd'; try{ if(sessionStorage.getItem(k)!==nb){ sessionStorage.setItem(k,nb); fired=true; location.replace(location.pathname+'?v='+nb); setTimeout(cb,20000); return } }catch(_){} } go() }) } })();
@@ -3855,6 +3855,58 @@ html[data-theme=light][data-view=prof] .sheet:not(.sx):not(#sh-cal) .kg-seg butt
 html[data-theme=light][data-view=prof] .sheet:not(.sx):not(#sh-cal) .kg-seg button[aria-pressed=true]{background:#0E1524!important;color:#fff!important}
 html[data-theme=light][data-view=prof] .sheet:not(.sx):not(#sh-cal) .proto button{color:#0E1524!important;border-color:rgba(14,21,36,.2)!important;background:#fff!important}
 html[data-theme=light][data-view=prof] .sheet:not(.sx):not(#sh-cal) .proto button[aria-pressed=true]{background:#0E1524!important;color:#fff!important}
+/* ===== Notifications (Design V1, approved 19 Dec 2026) ===== */
+/* in-app banner: white with anthracite text in the dark app, anthracite in the light app */
+.nbx{position:absolute;z-index:45;left:10px;right:10px;top:calc(max(calc(env(safe-area-inset-top,0px) + 6px),48px) + 4px);display:grid;grid-template-columns:38px 1fr auto;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:24px;background:#F5F7FB;color:#14161B;border:1px solid rgba(255,255,255,.6);box-shadow:0 16px 44px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.25);opacity:0;transform:translateY(-130%);transition:transform .45s cubic-bezier(.2,.9,.25,1),opacity .3s;pointer-events:none;cursor:pointer;touch-action:none}
+.nbx.on{opacity:1;transform:none;pointer-events:auto}
+.nbx .ic{grid-column:1;grid-row:1/3;width:38px;height:38px;border-radius:10px;background:#0A0B0D;display:grid;place-items:center;overflow:hidden}.nbx .ic img{width:100%;height:100%;object-fit:cover}
+.nbx b{grid-column:2;grid-row:1;font:700 14.5px/1.25 var(--font-body);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbx>span:not(.ic){grid-column:2;grid-row:2;font:500 13.5px/1.35 var(--font-body);color:#3A3F4B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nbx em{grid-column:3;grid-row:1;font:600 12px/1 var(--font-body);font-style:normal;color:#2F6BFF}
+.nbx .go{grid-column:3;grid-row:2;height:30px;padding:0 14px;border-radius:15px;border:0;background:#2F6BFF;color:#fff;font:600 13px/1 var(--font-body)}
+html[data-theme=light][data-view=prof] .nbx{background:#14161B;color:#F5F7FB;border-color:rgba(0,0,0,.2);box-shadow:0 16px 44px rgba(10,20,50,.28)}
+html[data-theme=light][data-view=prof] .nbx>span:not(.ic){color:rgba(235,238,245,.8)}html[data-theme=light][data-view=prof] .nbx em{color:#9DB8FF}
+/* bell on the Club video screen (replaces search there) */
+.cv-bell{position:relative;width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--s-line);background:var(--s-card);color:var(--s-text);display:grid;place-items:center;cursor:pointer;padding:0}
+.cv-bell svg{width:20px;height:20px}.cv-bell.z{color:var(--s-mut)}
+.cv-bell i{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2F6BFF;color:#fff;font:700 11px/20px var(--font-body);font-style:normal;text-align:center}
+/* Notification Center */
+.nc-all{border:0;background:none;color:#6F98FF;font:600 13px/1 var(--font-body);padding:8px 2px;cursor:pointer;white-space:nowrap}.nc-all:disabled{color:var(--s-faint)}
+.nc-f{display:flex;gap:8px;overflow-x:auto;margin:2px -20px 14px;padding:0 20px;scrollbar-width:none}.nc-f::-webkit-scrollbar{display:none}
+.nc-f button{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--s-line);background:var(--s-card);color:var(--s-mut);font:600 13px/1 var(--font-body);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nc-f button[aria-pressed=true]{background:#F5F7FB;color:#0A0B0D;border-color:#F5F7FB}
+html[data-theme=light] .nc-f button[aria-pressed=true]{background:#14161B;color:#fff;border-color:#14161B}
+.nc-f i{min-width:18px;height:18px;border-radius:9px;background:#2F6BFF;color:#fff;font:700 10.5px/18px var(--font-body);font-style:normal;text-align:center;padding:0 4px}
+.nc-g{font:600 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--s-faint);margin:18px 2px 10px}
+.nc-i{position:relative;display:grid;grid-template-columns:38px 1fr;gap:12px;padding:14px 16px;border-radius:20px;background:var(--s-card);border:1px solid var(--s-line);margin-bottom:9px;cursor:pointer}
+.nc-i .ic{width:38px;height:38px;border-radius:12px;background:rgba(47,107,255,.12);color:#6F98FF;display:grid;place-items:center}.nc-i .ic svg{width:19px;height:19px}
+.nc-i b{display:block;font:600 15px/1.25 var(--font-body);color:var(--s-text);padding-right:14px}
+.nc-i p{margin:4px 0 0;font:500 13.5px/1.4 var(--font-body);color:var(--s-mut)}
+.nc-i small{display:block;margin-top:6px;font:500 12px/1 var(--font-body);color:var(--s-faint)}
+.nc-i .ac{margin-top:11px;height:34px;padding:0 16px;border-radius:17px;border:0;background:#F5F7FB;color:#0A0B0D;font:600 13px/1 var(--font-body);cursor:pointer}
+html[data-theme=light] .nc-i .ac{background:#14161B;color:#fff}
+.nc-i .dt{position:absolute;top:16px;right:16px;width:8px;height:8px;border-radius:50%;background:#2F6BFF}
+.nc-i.rd .dt{display:none}.nc-i.rd b{font-weight:500}
+.nc-e{padding:40px 10px;text-align:center;color:var(--s-mut);font:500 14px/1.4 var(--font-body)}
+/* Notification settings */
+.nx-sum{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(47,107,255,.2),rgba(47,107,255,.06));border:1px solid rgba(111,152,255,.3);margin-bottom:10px}
+.nx-sum .t{flex:1;min-width:0}.nx-sum b{display:block;font:700 16px/1.2 var(--font-body);color:var(--s-text)}.nx-sum small{display:block;margin-top:4px;font:500 13px/1.3 var(--font-body);color:var(--s-mut)}
+.nx-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:var(--s-card);border:1px solid var(--s-line)}
+.nx-seg button{height:38px;border:0;border-radius:12px;background:none;color:var(--s-mut);font:600 13.5px/1 var(--font-body)}
+.nx-seg button[aria-pressed=true]{background:#2F6BFF;color:#fff}
+/* sheets: Daily Briefing, Evening Review, wind-down, screen break */
+.nx-sh .k{font:600 11px/1 var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:#6F98FF}
+.nx-sh h3{margin:8px 0 14px;font:800 26px/1.05 var(--font-display);text-transform:uppercase}
+.nx-sh .row{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.nx-sh .row .tm{font:600 13px/1.3 var(--font-body);color:#8FB0FF}.nx-sh .row b{display:block;font:600 15px/1.25 var(--font-body)}.nx-sh .row small{display:block;margin-top:3px;font:500 13px/1.35 var(--font-body);color:rgba(235,238,245,.65)}
+.nx-sh .opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);margin-top:10px;color:inherit;text-align:left;cursor:pointer}
+.nx-sh .opt b{display:block;font:600 15.5px/1.2 var(--font-body)}.nx-sh .opt small{display:block;margin-top:3px;font:500 13px/1.3 var(--font-body);color:rgba(235,238,245,.65)}
+.nx-sh .opt .oi{width:22px;height:22px;color:#9DB8FF;flex:none}
+.nx-sh .big{font:700 54px/1 var(--font-display);letter-spacing:-.02em}.nx-sh .big small{font:500 16px/1 var(--font-body);margin-left:4px;color:rgba(235,238,245,.7)}
+.nx-sh p.l{margin:10px 0 0;font:500 15px/1.45 var(--font-body);color:rgba(235,238,245,.85)}
+.nx-sh .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:14px}.nx-sh .bar i{display:block;height:100%;background:#6F98FF}
+.nx-sh .lt-save{margin-top:18px}
+
 </style>
 
 </head>
@@ -4669,6 +4721,8 @@ html[data-theme=light][data-view=prof] .sheet:not(.sx):not(#sh-cal) .proto butto
 
     <div class="progress" id="progress" aria-hidden="true"><i></i></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="nbx" id="nbx" role="status" aria-live="polite"></div>
+    <div class="sheet ij-tsheet" id="sh-nx" role="dialog" aria-label="RYSEON" aria-hidden="true"><div class="grab"></div><div class="ij-tsh nx-sh" id="nx-sh"></div></div>
     <div class="scrim" id="scrim"></div>
 
     <div class="sheet cal" id="sh-cal" role="dialog" aria-label="Calendar" aria-hidden="true">
@@ -6370,11 +6424,6 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
         '<h3>'+e(rT('You’ve been invited to RYSEON.'))+'</h3><p>'+e(rT('{name} invited you. Get 20% off your first 3 months.',{name:n}))+'</p>'+
         sGroup('',[sRow({l:'First 3 months',v:money(RYSEON_PRICE*.8)+' / '+rT('month'),nochev:true,dis:true}),sRow({l:'After that',v:money(RYSEON_PRICE)+' / '+rT('month'),nochev:true,dis:true}),sRow({l:'Invite code',v:refCode(),nochev:true,dis:true})],'noic')+
         '<button class="st-btn" type="button" data-sa="ie:accept">'+e(rT('Accept invitation'))+'</button>'+sNote(rT('The invite is linked to {name} through this code.',{name:n}))+'</div>'} },
-    notif:function(){ var S=ST(), N=S.notif, mOn=Object.keys(S.matchN).some(function(k){return S.matchN[k]});
-      var L=[['training','Training'],['recovery','Recovery'],['sleep','Sleep'],['ryseon','RYSEON'],['clubVideos','Club videos'],['ai','RYSEON AI'],['progress','Progress']];
-      return {t:'Notifications',h:sGroup('',[sRow({pg:'notif-match',ic:'ball',l:'Match preparation',v:rT(mOn?'On':'Off')})])+
-        sGroup('',L.map(function(x){ return sRow({l:x[1],key:'n.'+x[0],tg:N[x[0]]}) }),'noic')+
-        sGroup('',[sRow({l:'Account & security',sub:rT('Always on — important account alerts.'),key:'n.sec',tg:true,locked:true})],'noic')} },
     'notif-match':function(){ var M=ST().matchN, L=[['tomorrow','Match tomorrow'],['matchDay','Match-day preparation'],['sleep','Sleep preparation'],['nutrition','Nutrition timing'],['hydration','Hydration'],['mental','Mental preparation'],['checkin','Post-match check-in']];
       return {t:'Match preparation',h:sGroup('',L.map(function(x){ return sRow({l:x[1],key:'m.'+x[0],tg:M[x[0]]}) }),'noic')+sNote(rT('Turning reminders off doesn’t remove your matches from RYSEON.'))} },
     /* Language (Ivan, 25 Oct): a plain settings list — the map and the language rail stay on the first screen only.
@@ -6433,13 +6482,14 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
     if(t.dataset.pg){ if(t.closest('#pane-prof,#pane-prog')) window.ryseSettings(t.dataset.pg); else pushPage(t.dataset.pg); return }
     if(t.dataset.edit){ startEdit(t.dataset.edit); return }
     if(t.dataset.tg){ if(t.disabled) return; var k=t.dataset.tg, S=ST(), on=t.getAttribute('aria-checked')!=='true'; t.setAttribute('aria-checked',on);
-      if(k.indexOf('vp.')===0){ var MV=MEM().vantage; if(MV){ MV.perms=MV.perms||{}; MV.perms[k.slice(3)]=on; memSave() } return } if(k==='bio') S.bio=on; else if(k==='disc') S.discovery=on; else if(k.indexOf('n.')===0) S.notif[k.slice(2)]=on; else if(k.indexOf('m.')===0) S.matchN[k.slice(2)]=on; return }
+      if(k.indexOf('vp.')===0){ var MV=MEM().vantage; if(MV){ MV.perms=MV.perms||{}; MV.perms[k.slice(3)]=on; memSave() } return } if(k==='bio') S.bio=on; else if(k==='disc') S.discovery=on; else if(k.indexOf('n.')===0) S.notif[k.slice(2)]=on; else if(k.indexOf('m.')===0) S.matchN[k.slice(2)]=on; else if(k.indexOf('x.')===0||k.indexOf('xc.')===0||k.indexOf('xt.')===0){ var X=nxS(); if(k.indexOf('x.')===0) X[k.slice(2)]=on; else if(k.indexOf('xc.')===0) X.cat[k.slice(3)]=on; else X.type[k.slice(3)]=on; nxSave(); var xb=$('st-body'), xy=xb.scrollTop; renderPage(); xb.scrollTop=xy } return }
     if(t.dataset.rd){ if(t.disabled) return; if(t.dataset.rd==='lang'){ var lc=t.dataset.rv; if(lc!==RYSE_I18N.code){ RYSE_I18N.apply(lc); P.locale=lc; try{ localStorage.setItem('ryse-lang',lc); if(P.first) localStorage.setItem('ryse-last-profile',JSON.stringify(P)) }catch(_){} } renderPage(); return }
       if(t.dataset.rd==='video') ST().video=t.dataset.rv; renderPage(); return }
     if(t.dataset.themeSet){ ST().theme=t.dataset.themeSet; window.ryseView('s21'); renderPage(); return }
     var a=t.dataset.sa||t.dataset.pf;
     if(a&&a.indexOf('ie:')===0){ refAct(a.slice(3)); return }
     if(a&&a.indexOf('appicon:')===0){ setAppIcon(a.slice(8)); return }
+    if(a&&a.indexOf('nxf:')===0){ nxS().freq=a.slice(4); nxSave(); var fb=$('st-body'), fy=fb.scrollTop; renderPage(); fb.scrollTop=fy; return }
     if(a&&a.indexOf('bill:')===0){ var bq=a.split(':'); (P.billing=P.billing||{})[bq[1]]=bq[2]; try{ localStorage.setItem('ryse-last-profile',JSON.stringify(P)) }catch(_){} var bsc=$('st-body'), by=bsc?bsc.scrollTop:0; renderPage(); if(bsc) bsc.scrollTop=by; return }
     if(a&&a.indexOf('mem:')===0){ memAct(a.slice(4),t); return }
     if(a&&a.indexOf('inj-log:')===0){ RL.ix=+a.split(':')[1]; RL.type=null; rlSheet(); openSheet('sh-rl'); return }
@@ -7335,7 +7385,7 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
   function cvPage(id){ var e=SE(); var cur=id.indexOf('cvv')===0?null:(cvAt(id)||CVLIB); if(CVS.pend&&CVS.pend!==cur&&!(id.indexOf('cvv')===0&&cvAt(id.slice(1)).p===CVS.pend)) cvLeave(); if(cur&&cur!==CVLIB){ CVS.vf[cur.id]=1; CVS.pend=cur } setTimeout(cvSyncHome,0);
     if(id.indexOf('cvv')===0) return cvViewer(cvAt(id.slice(1)));
     var root=id==='cv', F=cvAt(id)||CVLIB, club=cvClub();
-    var right='<button type="button" class="cv-sbtn" data-cvq aria-label="'+e(rT('Search'))+'"'+(CVS.qOpen?' aria-pressed="true"':'')+'>'+IC.srch+'</button>';
+    var right=root?nxBell():'<button type="button" class="cv-sbtn" data-cvq aria-label="'+e(rT('Search'))+'"'+(CVS.qOpen?' aria-pressed="true"':'')+'>'+IC.srch+'</button>';   /* Club video home: bell with today's notifications replaces search (Ivan, 19 Dec) */
     var sbox=CVS.qOpen?'<label class="cv-search">'+IC.srch+'<input type="search" id="cv-q" placeholder="'+e(rT('Search titles, folders, notes'))+'" value="'+e(CVS.q)+'" autocomplete="off"></label><div id="cv-res">'+cvSearchHTML()+'</div>':'';
     var h='';
     if(root){ var all=cvVids(CVLIB), nn=all.filter(function(v){ return v.w==='new'&&!CVS.seen[v.id] }).length;
@@ -7373,6 +7423,140 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
     if(t.dataset.cvsort){ CVS.sort=t.dataset.cvsort; renderPage(); return }
     if(t.hasAttribute('data-cvretry')){ CVS.state='ok'; CVS.loaded=false; renderPage(); return } });
   var stSp=document.querySelector('#s21 .lt-top .lt-sp'); if(stSp) stSp.addEventListener('click',function(ev){ if(!ev.target.closest('[data-cvq]')) return; CVS.qOpen=!CVS.qOpen; CVS.qFocus=CVS.qOpen; if(!CVS.qOpen) CVS.q=''; renderPage(); CVS.qFocus=false });
+  /* ===================== Notifications (Design V1, approved 19 Dec 2026) =====================
+     Prototype of the approved design: in-app banner, Notification Center (opened from the bell on the Club video screen,
+     a banner or a push), notification settings (15 categories, frequency, quiet hours 22:00–07:00, lock-screen privacy),
+     Daily Briefing / Evening Review sheets and RYSEON Intelligence (wind-down, screen-time balance).
+     Lock screen, push, Live Activities, Apple Watch and the Smart Delivery engine are native/server work — see docs/notifications. */
+  SI.nDrop='<path d="M12 3.5s5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-4 5.5-10 5.5-10Z"/>';
+  SI.nMoon='<path d="M19.5 14.6A7.5 7.5 0 0 1 9.4 4.5a7.5 7.5 0 1 0 10.1 10.1Z"/>';
+  SI.nSpark='<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9Z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/>';
+  SI.nBolt='<path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12Z"/>';
+  SI.nMind='<circle cx="12" cy="6.5" r="2.5"/><path d="M5 19.5c1.8-3.6 4.1-5.4 7-5.4s5.2 1.8 7 5.4"/><path d="M8.2 12.2 12 14l3.8-1.8"/>';
+  SI.nBook='<path d="M4.5 5.5c2.6-.8 5.1-.6 7.5.8v13c-2.4-1.4-4.9-1.6-7.5-.8Z"/><path d="M19.5 5.5c-2.6-.8-5.1-.6-7.5.8v13c2.4-1.4 4.9-1.6 7.5-.8Z"/>';
+  SI.nPhone='<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>';
+  SI.nTrain='<path d="M4 9.5v5M7 7.5v9M17 7.5v9M20 9.5v5M7 12h10"/>';
+  SI.nPlate='<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4"/>';
+  SI.nReview='<path d="M5 19V9M10 19V5M15 19v-7M20 19v-4"/>';
+  function nxS(){ var S=ST(); S.nx=S.nx||{push:true,freq:'bal',lock:false,live:true,watch:true,cat:{},type:{}}; return S.nx }
+  function nxSave(){ try{ if(P.first) localStorage.setItem('ryse-last-profile',JSON.stringify(P)) }catch(_){} }
+  var NX_CATS=[
+    ['train','Training & Development','nTrain',['Missing training log','Individual training plan','Strength & conditioning','Technical development','Upcoming training']],
+    ['health','Health & Recovery','heart',['Health check-in','Injury & rehabilitation','Physiotherapy & treatment','Return to training']],
+    ['hyd','Hydration','nDrop',['Hydration check','Daily progress']],
+    ['nut','Nutrition','nPlate',['Meal log','Pre-match nutrition','Post-match recovery meal']],
+    ['sleep','Sleep','nMoon',['Morning sleep log','Evening wind-down','Sleep plan']],
+    ['well','Wellness','nMind',['Daily wellness check-in','Energy & fatigue check','Screen-time balance']],
+    ['club','Club & Coach','club',['Club announcements','Coach tasks','Coach feedback','Team schedule changes']],
+    ['cal','Calendar & Match Day','cal',['New & changed events','Upcoming events','Match countdown','Post-match check-in']],
+    ['video','Video & Education','video',['Club video assignments','Due-date reminders','Learning plan']],
+    ['fav','Favorite Players','star',['New videos','Weekly watch goal']],
+    ['int','RYSEON Intelligence','nSpark',['Training insights','Recovery insights','Schedule conflicts']],
+    ['brief','Daily Briefing','nBolt',['Morning briefing','Evening review']],
+    ['rev','Weekly & Monthly Reviews','nReview',['Weekly review','Monthly review']],
+    ['mot','Motivation & Achievements','up',['Progress milestones','Motivation']],
+    ['plat','Platform & Integrations','refresh',['Sync problems','New permissions','App updates']]];
+  function nxCatOn(id){ var X=nxS(); return X.cat[id]!==false }
+  function nxTypeOn(id,i){ var X=nxS(); return X.type[id+'.'+i]!==false }
+  var NXF={ess:'Essential',bal:'Balanced',all:'Everything'};
+  /* ---- Notification Center data (sample day) ---- */
+  function nxFirst(){ return ((P.first||'').trim())||rT('athlete') }
+  var NXD=null;
+  function nxData(){ if(NXD) return NXD; var club=cvClub();
+    NXD=[
+      {id:'cv',cat:'video',need:1,day:0,tm:'09:30',ic:'video',t:'New club video assignment',b:rT('{club}: Pressing triggers in the high block · 3 clips · due tomorrow 18:00',{club:club}),ac:'Watch',go:'cv'},
+      {id:'calchg',cat:'cal',need:1,day:0,tm:'10:05',ic:'cal',t:'Schedule change',b:'Team training moved to 17:30 · Training ground',ac:'Review',go:'cal'},
+      {id:'hc',cat:'health',need:1,day:0,tm:'08:10',ic:'heart',t:'Health check-in',b:'Your private check-in is ready.',ac:'Open',go:'health'},
+      {id:'scr',cat:'well',day:0,tm:'15:50',ic:'nPhone',t:'Screen break?',b:'4 h 10 min on screens today. A short break now helps tomorrow’s session.',ac:'Start 15-min break',go:'scr'},
+      {id:'hyd',cat:'hyd',day:0,tm:'14:05',ic:'nDrop',t:'Hydration check',b:'1.6 L logged so far today.',ac:'+250 ml',go:'hyd'},
+      {id:'brief',cat:'brief',day:0,tm:'07:40',ic:'nBolt',t:rT('Good morning, {name}',{name:nxFirst()}),b:'Your day: team training at 17:30, sleep 7 h 42 min logged.',ac:'Open briefing',go:'brief'},
+      {id:'wind',cat:'sleep',day:1,tm:'21:45',ic:'nMoon',t:'Time to wind down',b:'Sleep plan 22:45. Put your screens to rest so your body is ready for sleep.',ac:'Choose',go:'wind',rd:1},
+      {id:'eve',cat:'brief',day:1,tm:'21:00',ic:'nBolt',t:'Evening review',b:'2 of 3 logs done · Sleep plan 22:45 · Training tomorrow 10:00',ac:'Open',go:'eve',rd:1},
+      {id:'week',cat:'int',day:1,tm:'12:20',ic:'nSpark',t:'Your week so far',b:'Three team sessions logged, no technique session yet. Review your plan if recovery allows.',rd:1},
+      {id:'match',cat:'cal',day:1,tm:'18:30',ic:'ball',t:'Match tomorrow',b:'vs. Academy United · kick-off 17:00',rd:1}];
+    return NXD }
+  var NXST={f:'all'};
+  var NX_FILT=[['all','All'],['unread','Unread'],['clubg','Club & Coach'],['train','Training'],['healthg','Health & Recovery'],['intg','RYSEON Intelligence']];
+  function nxIn(n,f){ if(f==='all') return true; if(f==='unread') return !n.rd; if(f==='clubg') return /^(club|cal|video)$/.test(n.cat); if(f==='healthg') return /^(health|hyd|sleep|well|nut)$/.test(n.cat); if(f==='intg') return /^(int|brief|rev)$/.test(n.cat); return n.cat===f }
+  function nxToday(){ return nxData().filter(function(n){ return n.day===0&&!n.rd&&nxCatOn(n.cat) }).length }
+  function nxRow(n){ var e=SE(); return '<div class="nc-i'+(n.rd?' rd':'')+'" role="button" tabindex="0" data-nxi="'+n.id+'"><span class="ic">'+sI(n.ic)+'</span><div><b>'+e(rT(n.t))+'</b><p>'+e(rT(n.b))+'</p><small>'+e(n.day?rT('Yesterday'):rT('Today'))+' · '+n.tm+'</small>'+(n.ac&&!n.rd?'<button type="button" class="ac" data-nxa="'+n.id+'">'+e(rT(n.ac))+'</button>':'')+'</div><i class="dt"></i></div>' }
+  function nxBell(){ var n=nxToday(); return '<button type="button" class="cv-bell'+(n?'':' z')+'" data-nc aria-label="'+SE()(rT('Notifications'))+(n?' · '+n:'')+'">'+sI('bell')+(n?'<i>'+n+'</i>':'')+'</button>' }
+  PAGES.nc=function(){ var e=SE(), L=nxData().filter(function(n){ return nxCatOn(n.cat) }), f=NXST.f, unread=L.filter(function(n){ return !n.rd }).length;
+    var cnt=function(k){ return L.filter(function(n){ return !n.rd&&nxIn(n,k) }).length };
+    var h='<div class="nc-f" role="group" aria-label="'+e(rT('Filter'))+'">'+NX_FILT.map(function(x){ var c=x[0]==='all'?0:cnt(x[0]); return '<button type="button" data-nxf="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+e(rT(x[1]))+(c?'<i>'+c+'</i>':'')+'</button>' }).join('')+'</div>';
+    var V=L.filter(function(n){ return nxIn(n,f) }), need=V.filter(function(n){ return n.need&&!n.rd }), rest=V.filter(function(n){ return !(n.need&&!n.rd) });
+    if(!V.length) h+='<div class="nc-e">'+e(rT('Nothing here right now.'))+'</div>';
+    if(need.length) h+='<div class="nc-g">'+e(rT('Needs you'))+' · '+need.length+'</div>'+need.map(nxRow).join('');
+    [0,1].forEach(function(d){ var g=rest.filter(function(n){ return n.day===d }); if(g.length) h+='<div class="nc-g">'+e(rT(d?'Yesterday':'Today'))+'</div>'+g.map(nxRow).join('') });
+    return {t:'Notifications',right:'<button type="button" class="nc-all" data-nxall'+(unread?'':' disabled')+'>'+e(rT('Mark all read'))+'</button>',h:h} };
+  /* ---- settings: Profile → Settings → Notifications ---- */
+  PAGES.notif=function(){ var e=SE(), X=nxS(), on=X.push;
+    var h='<div class="nx-sum"><span class="t"><b>'+e(rT('Push notifications'))+'</b><small>'+e(on?rT('On · Quiet {q} · {f}',{q:'22:00–07:00',f:rT(NXF[X.freq])}):rT('Off — only in-app notifications'))+'</small></span>'+
+      '<button type="button" class="st-row" style="width:auto;padding:0;background:none;border:0" data-tg="x.push" role="switch" aria-checked="'+on+'"><span class="st-sw" aria-hidden="true"></span></button></div>';
+    h+='<div class="st-cap">'+e(rT('How often'))+'</div><div class="nx-seg" role="group">'+['ess','bal','all'].map(function(k){ return '<button type="button" data-sa="nxf:'+k+'" aria-pressed="'+(X.freq===k)+'">'+e(rT(NXF[k]))+'</button>' }).join('')+'</div>'+
+      sNote(rT({ess:'Only what needs you: schedule changes, club tasks and safety.',bal:'Up to 4 routine notifications a day, never during quiet hours.',all:'Every update, still grouped and never during quiet hours.'}[X.freq]));
+    h+=sGroup('Delivery',[sRow({ic:'nMoon',l:'Quiet hours',v:'22:00–07:00',nochev:true}),
+      sRow({ic:'lock',l:'Health details on lock screen',sub:rT('Off: health notifications stay generic when the phone is locked.'),key:'x.lock',tg:X.lock}),
+      sRow({ic:'nBolt',l:'Live Activities',sub:rT('Training, match day and rehab sessions.'),key:'x.live',tg:X.live}),
+      sRow({ic:'dev',l:'Apple Watch',sub:rT('Notifications go to the Watch when the iPhone is locked.'),key:'x.watch',tg:X.watch})]);
+    h+=sGroup('Categories',NX_CATS.map(function(c){ var n=c[3].filter(function(_,i){ return nxTypeOn(c[0],i) }).length; return sRow({pg:'nxc-'+c[0],ic:c[2],l:c[1],v:nxCatOn(c[0])?n+' / '+c[3].length:rT('Off')}) }));
+    h+=sGroup('',[sRow({l:'Account & security',sub:rT('Always on — important account alerts.'),key:'n.sec',tg:true,locked:true})],'noic');
+    return {t:'Notifications',h:h} };
+  NX_CATS.forEach(function(c){ PAGES['nxc-'+c[0]]=function(){ var on=nxCatOn(c[0]);
+    var h=sGroup('',[sRow({l:'Allow notifications',key:'xc.'+c[0],tg:on})],'noic');
+    h+=sGroup('Types',c[3].map(function(t,i){ return sRow({l:t,key:'xt.'+c[0]+'.'+i,tg:on&&nxTypeOn(c[0],i),dis:!on}) }),'noic');
+    if(c[0]==='cal') h+=sGroup('',[sRow({pg:'notif-match',ic:'ball',l:'Match preparation'})]);
+    if(c[0]==='health') h+=sNote(rT('Health notifications never show details on the lock screen unless you turn that on in Notifications.'));
+    if(c[0]==='well') h+=sNote(rT('Screen-time balance needs your permission in Screen Time. RYSEON only learns when a limit is passed, never which apps you use.'));
+    return {t:c[1],h:h} } });
+  /* ---- sheets ---- */
+  function nxSheet(html){ $('nx-sh').innerHTML=html; openSheet('sh-nx') }
+  function nxBrief(){ var e=SE(); nxSheet('<span class="k">'+e(rT('Daily Briefing'))+'</span><h3>'+e(rT('Good morning, {name}',{name:nxFirst()}))+'</h3>'+
+    [['07:42','Sleep 7 h 42 min','Logged from Apple Health.'],['10:00','Recovery session','Club gym'],['17:30','Team training','High intensity · hydrate through the day']].map(function(r){ return '<div class="row"><span class="tm">'+r[0]+'</span><span><b>'+e(rT(r[1]))+'</b><small>'+e(rT(r[2]))+'</small></span></div>' }).join('')+
+    '<div class="row"><span class="tm">'+sI('nSpark')+'</span><span><b>'+e(rT('One thing for today'))+'</b><small>'+e(rT('No technique session yet this week — add 20 minutes of first touch after training.'))+'</small></span></div>'+
+    '<button class="lt-save" type="button" data-nxclose>'+e(rT('Got it'))+'</button>') }
+  function nxEve(){ var e=SE(); nxSheet('<span class="k">'+e(rT('Evening review'))+'</span><h3>'+e(rT('2 of 3 logs done today'))+'</h3>'+
+    [['✓','Team training logged','75 min · effort 7'],['✓','Sleep logged','7 h 42 min'],['–','Water','1.6 L logged · optional'],['22:45','Sleep plan','Training tomorrow 10:00']].map(function(r){ return '<div class="row"><span class="tm">'+r[0]+'</span><span><b>'+e(rT(r[1]))+'</b><small>'+e(rT(r[2]))+'</small></span></div>' }).join('')+
+    '<button class="lt-save" type="button" data-nxclose>'+e(rT('Done for today'))+'</button>') }
+  function nxWind(){ var e=SE(); nxSheet('<span class="k">'+e(rT('Wind-down · sleep 22:45'))+'</span><h3>'+e(rT('Time to wind down, {name}',{name:nxFirst()}))+'</h3><div class="big">60<small>'+e(rT('min to your sleep plan'))+'</small></div>'+
+    '<p class="l">'+e(rT('Put your screens to rest so your nervous system can settle. Choose one:'))+'</p>'+
+    '<button type="button" class="opt" data-nxdo="med"><span class="oi">'+sI('nMind')+'</span><span><b>'+e(rT('Athlete meditation'))+'</b><small>'+e(rT('10 min · guided breathing'))+'</small></span></button>'+
+    '<button type="button" class="opt" data-nxdo="read"><span class="oi">'+sI('nBook')+'</span><span><b>'+e(rT('Read football literature'))+'</b><small>'+e(rT('15 min · no screen'))+'</small></span></button>') }
+  function nxScr(){ var e=SE(); nxSheet('<span class="k">'+e(rT('Screen-time balance'))+'</span><h3>'+e(rT('Screen break?'))+'</h3><div class="big">4<small>h</small> 10<small>m</small></div><div class="bar"><i style="width:83%"></i></div>'+
+    '<p class="l">'+e(rT('A 15-minute break now helps focus, coordination and recovery for tomorrow’s session.'))+'</p><button class="lt-save" type="button" data-nxdo="brk">'+e(rT('Start 15-min break'))+'</button>') }
+  function nxGo(id){ var n=nxData().filter(function(x){ return x.id===id })[0]; if(!n) return; n.rd=1; nxSyncBell();
+    switch(n.go){ case 'cv': while(PG.length>1&&PG[PG.length-1]!=='cv') PG.pop(); if(PG[PG.length-1]!=='cv') PG.push('cv'); FL={}; renderPage(true); break; case 'brief': nxBrief(); break; case 'eve': nxEve(); break; case 'wind': nxWind(); break; case 'scr': nxScr(); break;
+      case 'hyd': toast('250 ml logged'); renderPage(); break; case 'health': toast('Opens after Face ID'); renderPage(); break; case 'cal': toast('Added to your calendar'); renderPage(); break; default: renderPage() } }
+  function nxSyncBell(){ var b=document.querySelector('#s21 .cv-bell'); if(b) b.outerHTML=nxBell() }
+  document.addEventListener('click',function(ev){ var t;
+    if((t=ev.target.closest('[data-nxclose]'))){ closeSheet(); return }
+    if((t=ev.target.closest('[data-nxdo]'))){ var k=t.dataset.nxdo; closeSheet(); toast(k==='med'?'Meditation started · 10 min':k==='read'?'Reading time · 15 min, screens off':'Screen break started · 15 min'); return }
+    if(!ev.target.closest('#s21')) return;
+    if((t=ev.target.closest('[data-nc]'))){ ev.stopPropagation(); pushPage('nc'); return }
+    if((t=ev.target.closest('[data-nxall]'))){ nxData().forEach(function(n){ n.rd=1 }); renderPage(); return }
+    if((t=ev.target.closest('[data-nxf]'))){ NXST.f=t.dataset.nxf; var y=$('st-body').scrollTop; renderPage(); $('st-body').scrollTop=y; return }
+    if((t=ev.target.closest('[data-nxa]'))){ ev.stopPropagation(); nxGo(t.dataset.nxa); return }
+    if((t=ev.target.closest('[data-nxi]'))){ var n=nxData().filter(function(x){ return x.id===t.dataset.nxi })[0]; if(n&&n.go&&!n.rd){ nxGo(n.id); return } if(n){ n.rd=1; var y2=$('st-body').scrollTop; renderPage(); $('st-body').scrollTop=y2 } return }
+  },true);
+  /* ---- in-app banner ---- */
+  var nbT=0, nbAct=null;
+  function nxBanner(o){ var b=$('nbx'); if(!b) return; var e=SE(); clearTimeout(nbT); nbAct=o.act||null;
+    b.innerHTML='<span class="ic"><img src="'+APP_ICONS.orig+'" alt=""></span><b>'+e(rT(o.t))+'</b><em>'+e(rT('now'))+'</em><span>'+e(rT(o.b))+'</span>'+(o.go?'<button type="button" class="go">'+e(rT(o.go))+'</button>':'');
+    b.classList.add('on'); nbT=setTimeout(nxBannerOff,4500) }
+  function nxBannerOff(){ var b=$('nbx'); if(b) b.classList.remove('on') }
+  (function(){ var b=$('nbx'); if(!b) return; var y0=null;
+    b.addEventListener('touchstart',function(ev){ y0=ev.touches[0].clientY },{passive:true});
+    b.addEventListener('touchmove',function(ev){ if(y0!=null&&ev.touches[0].clientY-y0<-18){ y0=null; nxBannerOff() } },{passive:true});
+    b.addEventListener('click',function(){ nxBannerOff(); var a=nbAct; nbAct=null; if(a) setTimeout(a,200) }) })();
+  window.ryseBanner=nxBanner;
+  var nxShown=false, prevNxE=window.ryseOnEnter;
+  window.ryseOnEnter=function(to){ if(prevNxE) prevNxE(to); if(!to||to.id!=='s17'||nxShown) return; if(!(nxS().push)) return; nxShown=true;
+    setTimeout(function(){ var s=$('s17'); if(!s||s.classList.contains('is-hidden')) return; var hr=new Date().getHours(), m=new Date().getMinutes();
+      if(hr<12) nxBanner({t:rT('Good morning, {name}',{name:nxFirst()}),b:'Your day is ready — team training at 17:30.',go:'Open',act:nxBrief});
+      else if(hr>21||(hr===21&&m>=30)) nxBanner({t:rT('Time to wind down, {name}',{name:nxFirst()}),b:'Sleep plan 22:45. Put your screens to rest.',go:'Choose',act:nxWind});
+      else if(hr>=20) nxBanner({t:'Evening review',b:'2 of 3 logs done today · sleep plan 22:45',go:'Open',act:nxEve});
+      else nxBanner({t:'New club video assignment',b:rT('{club}: Pressing triggers in the high block · 3 clips',{club:cvClub()}),go:'Watch',act:function(){ window.ryseSettings('cv') }});
+    },2600) };
   /* keep the download ring running when the inbox opens on a folder with an active download */
   var _cvr=renderers.s21; renderers.s21=function(){ _cvr(); cvRun() };
   $('s21').querySelector('[data-back]').addEventListener('click',function(){ if(PG.length<=1&&String(PG[0]).indexOf('cv')===0){ cvLeave(); cvSyncHome() } },true);
@@ -8989,7 +9173,7 @@ var RYSE_MAP={"coarse":{"step":1.5,"lon0":-169,"lat1":84,"ids":["304","124","643
    downloaded in the background first; only when it is fully on the phone, nobody is touching the screen and the
    language screen is showing, the app switches to it (in about a second, under the loading cover). The screen is never
    left frozen on an old page while a download runs, which made Continue look dead. */
-(function(){var B='1795901430',busy=0,touch=0,CN='ryseon-app',BASE=new URL('./',location.href).href;
+(function(){var B='1797844302',busy=0,touch=0,CN='ryseon-app',BASE=new URL('./',location.href).href;
   addEventListener('pointerdown',function(){touch=Date.now()},true);addEventListener('touchstart',function(){touch=Date.now()},{capture:true,passive:true});
   try{ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready }).then(function(){ return cachedB() }).then(function(cb){ if(!cb) setTimeout(function(){ prefetch(B) },3000) }).catch(function(){}) }) }catch(_){}
   function safe(){ var L=document.getElementById('sLang'); return Date.now()-touch>4000&&L&&!L.classList.contains('is-hidden')&&!L.classList.contains('is-leaving')&&!window.__ryseQ&&!document.hidden }
