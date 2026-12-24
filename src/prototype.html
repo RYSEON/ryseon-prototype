@@ -3914,6 +3914,25 @@ html[data-theme=light][data-view=prof] .dc-u i:not(.g){background:rgba(47,107,25
 .dc-pv img{width:100%;height:100%;object-fit:cover;display:block}.dc-pv svg{width:40px;height:40px}
 .dc-pv span{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 13px/1.3 var(--font-body)}
 
+/* Scan intro C — three pages (Ivan, 24 Dec): sheet almost to the top, 24 px side margins, X / Skip, button fixed at the bottom */
+#sh-sx{--gutter:24px;padding-left:24px;padding-right:24px}
+#sh-sx[data-step=intro]{height:calc(100% - max(calc(env(safe-area-inset-top,0px) + 14px),54px));max-height:none;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+#sh-sx[data-step=intro] .sx-body{overflow:hidden;gap:0;position:relative}
+.sx-top3{position:absolute;top:0;right:0;z-index:2}
+.sx-skip{height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--s-line);background:var(--s-card);color:var(--s-text);font:600 13px/1 var(--font-body);cursor:pointer}
+.sx-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--s-line);background:var(--s-card);color:var(--s-text);display:grid;place-items:center;padding:0;cursor:pointer}.sx-x svg{width:16px;height:16px}
+.sx-pg{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -24px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.sx-pg::-webkit-scrollbar{display:none}
+.sx-pg>section{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 24px;box-sizing:border-box;overflow-y:auto;scrollbar-width:none}
+.sx-bi{width:72px;height:72px;border-radius:22px;background:radial-gradient(circle at 30% 20%,rgba(111,152,255,.45),rgba(47,107,255,.12));border:1px solid rgba(111,152,255,.35);display:grid;place-items:center;color:#fff;margin:14px 0 24px}.sx-bi svg{width:32px;height:32px}
+#sh-sx .sx-dh{margin:0 0 12px;font:800 28px/1.04 var(--font-display);text-transform:uppercase;letter-spacing:-.005em;color:var(--s-text)}
+#sh-sx .sx-pg p{font:500 15px/1.5 var(--font-body);color:var(--s-mut);margin:0}
+.sx-pl{margin-top:18px}.sx-pl>div{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--s-line)}.sx-pl>div:first-child{border-top:0}
+.sx-pl .ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(111,152,255,.14);color:var(--cvb,#6F98FF)}.sx-pl .ic svg{width:19px;height:19px}
+.sx-pl b{display:block;font:600 15.5px/1.2 var(--font-body);color:var(--s-text)}.sx-pl small{display:block;margin-top:3px;font:500 12.5px/1.35 var(--font-body);color:var(--s-mut)}
+.sx-ft3{flex:none;padding-top:14px}
+.sx-dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.sx-dots i{width:6px;height:6px;border-radius:3px;background:var(--s-sw);transition:width .25s ease,background-color .25s ease}.sx-dots i.on{width:20px;background:var(--s-text)}
+.sx-tg{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;padding:4px 4px;border:0;background:none;color:var(--s-mut);font:500 14px/1.2 var(--font-body);cursor:pointer;text-align:left}
+
 </style>
 
 <div class="stage">
@@ -7632,11 +7651,15 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
   function sxSrcHTML(){ var e=SE(); return '<div class="sx-src">'+[['cam',SXI.cam,'Take photo',''],['img',SXI.img,'Choose photo or screenshot',''],['file',SXI.doc,'Choose file','PDF or image']].map(function(r){ return '<button type="button" data-sxsrc="'+r[0]+'"><span class="ic">'+r[1]+'</span><span class="t"><b>'+e(rT(r[2]))+'</b>'+(r[3]?'<small>'+e(rT(r[3]))+'</small>':'')+'</span></button>' }).join('')+'</div>' }
   function sxRender(){ var e=SE(), b=$('sx-body'), s=SX.step, sh=$('sh-sx'), h='';
     sh.classList.toggle('tall',s==='review'); sh.setAttribute('data-step',s);
-    if(s==='intro'){ h='<div class="sx-hd"><span class="sx-badge">'+SXI.scan+'</span><h3>'+e(rT('Scan with AI'))+'</h3><p>'+e(rT('Photograph anything about your football and your health. RYSEON reads it and puts it in the right place.'))+'</p></div>'+
-        '<div class="sx-ex">'+[[SXI.gym,'Training plans','Weekly or monthly sessions → Calendar'],[SXI.cal,'Match schedules','Fixtures and kick-off times → Calendar'],[SXI.drop,'Blood tests','Lab results → private documents'],[SXI.steth,'Doctor & physio reports','Injury notes, treatment plans → private documents'],[SXI.plate,'Nutrition plans','From your nutritionist → private documents'],[SXI.doc,'Any other document','Certificates, test results — anything useful']].map(function(r){ return '<div><span class="ic">'+r[0]+'</span><span class="t"><b>'+e(rT(r[1]))+'</b><small>'+e(rT(r[2]))+'</small></span></div>' }).join('')+'</div>'+
-        '<p class="sx-ben">'+SXI.spark+'<span>'+e(rT('The more you scan, the better RYSEON plans your nutrition, training and recovery.'))+'</span></p>'+
-        '<button class="lt-save" type="button" data-sxgo="first">'+e(rT(SX.fromInfo?'Back to scanner':'Scan first document'))+'</button>'+
-        (SX.fromInfo?'':'<button type="button" class="sx-dont" id="sx-dont" aria-pressed="'+(!!SX.dont)+'"><span class="ck">'+SXI.ck+'</span>'+e(rT('Don’t show this message again'))+'</button>') }
+    if(s==='intro'){ var pg=SX.pg||0, last=pg===2, X=function(p){ return SVG(SI[p]||p) }, row=function(r){ return '<div><span class="ic">'+r[0]+'</span><span><b>'+e(rT(r[1]))+'</b><small>'+e(rT(r[2]))+'</small></span></div>' };
+      h='<div class="sx-top3">'+(last?'<button type="button" class="sx-x" data-sxgo="close" aria-label="'+e(rT('Close'))+'">'+SXI.x+'</button>':'<button type="button" class="sx-skip" data-sxgo="first">'+e(rT('Skip'))+'</button>')+'</div>'+
+        '<div class="sx-pg" id="sx-pg">'+
+        '<section><div class="sx-bi">'+SXI.scan+'</div><h4 class="sx-dh">'+e(rT('Scan anything'))+'</h4><p>'+e(rT('Training plans, match schedules, blood tests, doctor and physio reports, nutrition plans — paper or screenshot.'))+'</p><div class="sx-pl">'+[[SXI.gym,'Training & matches','Straight into your Calendar'],[SXI.drop,'Health documents','Kept private in your Profile']].map(row).join('')+'</div></section>'+
+        '<section><div class="sx-bi">'+SXI.spark+'</div><h4 class="sx-dh">'+e(rT('The more you scan, the smarter your plan'))+'</h4><div class="sx-pl">'+[[SXI.plate,'Nutrition','From blood tests and nutrition plans'],[SXI.gym,'Training','From club plans and match schedules'],[X('heart'),'Recovery','From doctor and physio reports']].map(row).join('')+'</div></section>'+
+        '<section><div class="sx-bi">'+SXI.lock+'</div><h4 class="sx-dh">'+e(rT('Private by default'))+'</h4><p>'+e(rT('Health documents stay in your Profile → Scanned documents. Your club or coach sees nothing unless you allow it. RYSEON gives advice, never a diagnosis.'))+'</p></section>'+
+        '</div><div class="sx-ft3"><div class="sx-dots" aria-hidden="true">'+[0,1,2].map(function(k){ return '<i'+(k===pg?' class="on"':'')+'></i>' }).join('')+'</div>'+
+        '<button class="lt-save" type="button" data-sxgo="'+(last?'first':'next')+'">'+e(rT(last?(SX.fromInfo?'Back to scanner':'Scan first document'):'Next'))+'</button>'+
+        (last&&!SX.fromInfo?'<button type="button" class="sx-tg" id="sx-dont" role="switch" aria-checked="'+(!!SX.dont)+'"><span>'+e(rT('Don’t show this again'))+'</span><span class="st-sw" aria-hidden="true"></span></button>':'')+'</div>' }
     else if(s==='source'){ h='<div class="sx-top"><h3>'+e(rT('Scan'))+'</h3><button type="button" class="sx-i" data-sxgo="info" aria-label="'+e(rT('About Scan'))+'">'+SXI.q+'</button></div><p class="sx-sub">'+e(rT('Photograph a schedule or import a screenshot or file — from WhatsApp, email, a club app or a PDF.'))+'</p>'+
         sxSrcHTML()+
         '<p class="sx-priv">'+SXI.lock+'<span>'+e(rT('Your scans stay private. Nothing is shared with your club or anyone else.'))+'</span></p>'+
@@ -7659,7 +7682,12 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
     else if(s==='done'){ var D=SX.added||[];
       h='<div class="sx-res"><span class="sx-badge ok">'+SXI.ok+'</span><h3>'+e(rT('Added to RYSEON'))+'</h3><p>'+e(rT('Added to your calendar: {items}.',{items:sxCounts(D).join(' · ')}))+'</p></div><button class="lt-save" type="button" data-sxgo="cal">'+e(rT('View calendar'))+'</button><button class="btn btn-quiet" type="button" data-sxgo="close">'+e(rT('Done'))+'</button>' }
     b.innerHTML=h }
-  function sxGo(step){ SX.step=step; SX.edit=-1; sxRender(); if(!$('sh-sx').classList.contains('on')) openSheet('sh-sx') }
+  function sxGo(step){ SX.step=step; SX.edit=-1; if(step==='intro'&&!SX.keepPg) SX.pg=0; SX.keepPg=false; sxRender(); sxPgInit(); if(!$('sh-sx').classList.contains('on')) openSheet('sh-sx') }
+
+  /* intro pages: follow the swipe, update dots, button and the top-right control without rebuilding the pages */
+  function sxPgInit(){ var pe=$('sx-pg'); if(!pe) return; if(SX.pg) pe.scrollLeft=pe.clientWidth*SX.pg; var tm=0;
+    pe.addEventListener('scroll',function(){ clearTimeout(tm); tm=setTimeout(function(){ var p=Math.round(pe.scrollLeft/Math.max(1,pe.clientWidth)); if(p===SX.pg) return; SX.pg=p;
+      var y=pe.scrollLeft; SX.keepPg=true; var b=$('sx-body'), old=b.querySelector('.sx-pg'); sxRender(); var ne=$('sx-pg'); ne.parentNode.replaceChild(old,ne); old.scrollLeft=y },70) },{passive:true}) }
   window.ryseScan=function(){ SX.dont=false; SX.fromInfo=false; if(sxIntroOff()) sxcOpen(); else sxGo('intro') };
   function sxPicked(f){ sxcClose(); var u=f&&/^image\//.test(f.type)?URL.createObjectURL(f):''; if(!u){ sxScanned(''); return } sxThumb(u,function(d){ try{ URL.revokeObjectURL(u) }catch(_){} sxScanned(d) }) }
   ['cam','img','file'].forEach(function(k){ var inp=document.createElement('input'); inp.type='file'; inp.hidden=true; inp.id='sx-in-'+k; inp.accept=k==='file'?'image/*,application/pdf':'image/*'; if(k==='cam') inp.setAttribute('capture','environment');
@@ -7671,7 +7699,7 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
     SX.added=L; SX.first=first; sxGo('done') }
   $('sx-body').addEventListener('input',function(ev){ var f=ev.target.closest('[data-sxf]'); if(!f||SX.edit<0) return; var x=SX.items[SX.edit]; x[f.dataset.sxf]=f.value; x.low=x.low.filter(function(q){ return q!==f.dataset.sxf }) });
   $('sx-body').addEventListener('click',function(ev){ var t=ev.target.closest('[data-sxgo],[data-sxsrc],[data-sxck],[data-sxed],[data-sxdup],[data-sxk],[data-sxha],[data-sxdone],#sx-dont'); if(!t) return;
-    if(t.id==='sx-dont'){ SX.dont=!SX.dont; sxSetIntroOff(SX.dont); t.setAttribute('aria-pressed',SX.dont); return }
+    if(t.id==='sx-dont'){ SX.dont=!SX.dont; sxSetIntroOff(SX.dont); t.setAttribute('aria-pressed',SX.dont); t.setAttribute('aria-checked',SX.dont); return }
     if(t.dataset.sxsrc){ $('sx-in-'+t.dataset.sxsrc).click(); return }
     if(t.dataset.sxck!=null){ var x=SX.items[+t.dataset.sxck]; x.on=!x.on; if(x.dup) x.dupAct=x.on?'add':'keep'; sxRender(); return }
     if(t.dataset.sxed!=null){ var i=+t.dataset.sxed; SX.edit=SX.edit===i?-1:i; var y=SX.items[i]; if(y.low.length&&SX.edit===i){} sxRender(); var el=$('sx-body').querySelector('.sx-it.ed'); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'}); return }
@@ -7684,6 +7712,7 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
     if(g==='notnow'||g==='close'){ closeSheet(); return }
     if(g==='info'){ SX.fromInfo=true; sxGo('intro'); return }
     if(g==='again'){ sxcOpen(); return }
+    if(g==='next'){ var pe=$('sx-pg'); if(pe) pe.scrollTo({left:pe.clientWidth*Math.min(2,(SX.pg||0)+1),behavior:'smooth'}); return }
     if(g==='first'){ if(SX.dont) sxSetIntroOff(true); SX.fromInfo=false; sxcOpen(); return }
     if(g==='dsave'){ var X=SX.doc; sxThumb(SX.img||'data:,',function(th){ docsAll().unshift({id:'d'+Date.now(),k:X.k,title:X.title,date:X.date,src:X.src,used:X.used,img:th||''}); nxSave(); sxGo('docdone') }); return }
     if(g==='docs'){ closeSheet(); setTimeout(function(){ window.ryseSettings('docs') },300); return }
