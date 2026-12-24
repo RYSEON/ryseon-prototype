@@ -29,7 +29,7 @@ img{max-width:100%}[hidden]{display:none!important}
   fit(); addEventListener('resize',fit); addEventListener('orientationchange',function(){ setTimeout(fit,250) }) })();
 /* Update gate (Ivan, 24 Oct): the version check starts at the very first byte, while the app downloads behind the loading screen.
    When the app is ready and a newer build is live, it reloads straight from the loading screen — the old first screen never shows. */
-(function(){ var B='1797850042'; window.__ryseB=B;
+(function(){ var B='1798112367'; window.__ryseB=B;
   var ver=window.fetch?fetch('version.json?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){return v&&v.b}).catch(function(){return null}):Promise.resolve(null);
   window.__ryseGate=function(cb){ var fired=false; function go(){ if(!fired){ fired=true; cb() } } setTimeout(go,1500);
     ver.then(function(nb){ if(fired) return; if(nb&&nb!==B){ var k='ryse-upd'; try{ if(sessionStorage.getItem(k)!==nb){ sessionStorage.setItem(k,nb); fired=true; location.replace(location.pathname+'?v='+nb); setTimeout(cb,20000); return } }catch(_){} } go() }) } })();
@@ -3908,6 +3908,48 @@ html[data-theme=light] .nc-i .ac{background:#14161B;color:#fff}
 .nx-sh .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:14px}.nx-sh .bar i{display:block;height:100%;background:#6F98FF}
 .nx-sh .lt-save{margin-top:18px}
 
+/* ===== Scan with AI V2 (Ivan, 24 Dec): intro 1A, camera with document-type glass buttons 2A, Scanned documents 3C ===== */
+.sx-ben{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:14px;background:rgba(111,152,255,.08);border:1px solid rgba(111,152,255,.22);font:500 13.5px/1.45 var(--font-body);color:var(--s-text)}
+.sx-ben svg{width:18px;height:18px;flex:none;color:var(--cvb);margin-top:1px}
+.sx-dpv{height:150px;border-radius:14px;overflow:hidden;border:1px solid var(--s-line);background:var(--s-card);flex:none}.sx-dpv img{width:100%;height:100%;object-fit:cover;display:block}
+#sh-sx[data-step=intro] .lt-save{flex:none}
+#sh-sx[data-step=intro] .sx-dont{align-self:center}
+/* camera */
+.sxc{position:absolute;inset:0;z-index:58;background:#000;display:none;overflow:hidden;color:#F5F7FB}
+.sxc.on{display:block}
+.sxc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.sxc .nocam{position:absolute;inset:0;display:none;place-items:center;padding:0 48px;text-align:center;background:radial-gradient(420px 380px at 50% 38%,rgba(47,107,255,.16),transparent 70%),#05070C;font:500 14.5px/1.5 var(--font-body);color:rgba(235,238,245,.75)}
+.sxc.nc .nocam{display:grid}.sxc.nc .sxc-fr{opacity:.35}
+.sxc .gl{background:rgba(22,23,27,.58);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.14);color:#F5F7FB}
+.sxc-top{position:absolute;top:max(calc(env(safe-area-inset-top,0px) + 16px),56px);left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:2}
+.sxc-rb{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer}.sxc-rb svg{width:20px;height:20px}
+.sxc-tip{height:36px;padding:0 15px;border-radius:18px;display:flex;align-items:center;gap:7px;font:600 13px/1 var(--font-body);white-space:nowrap}.sxc-tip svg{width:15px;height:15px;color:#9DB8FF}
+.sxc-fr{position:absolute;left:40px;right:40px;top:calc(max(calc(env(safe-area-inset-top,0px) + 16px),56px) + 76px);bottom:calc(env(safe-area-inset-bottom,0px) + 196px);pointer-events:none}
+.sxc-fr i{position:absolute;width:30px;height:30px;border:3px solid #6F98FF}
+.sxc-fr i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.sxc-fr i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.sxc-fr i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 12px}.sxc-fr i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.sxc-bot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:2}
+.sxc-types{display:flex;gap:8px;overflow-x:auto;padding:0 20px 18px;scrollbar-width:none;overscroll-behavior-x:contain}.sxc-types::-webkit-scrollbar{display:none}
+.sxc-types button{flex:none;height:40px;padding:0 16px;border-radius:20px;font:600 14px/1 var(--font-body);white-space:nowrap;cursor:pointer}
+.sxc-types button[aria-pressed=true]{background:#F5F7FB;border-color:#F5F7FB;color:#0B0C0F}
+.sxc-row{display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.sxc-sb{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer}.sxc-sb svg{width:22px;height:22px}
+.sxc-shut{width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.sxc-shut i{width:62px;height:62px;border-radius:50%;background:#fff;transition:transform .12s ease}.sxc-shut:active i{transform:scale(.9)}
+.sxc .fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}.sxc .fl.go{animation:sxcFl .35s ease}
+@keyframes sxcFl{0%{opacity:.85}100%{opacity:0}}
+/* Scanned documents (Profile → top) */
+.st-row.dc{align-items:flex-start}.st-row.dc .t{gap:4px}
+.dc-u{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.dc-u i{font:600 10.5px/1 var(--font-body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:7px;background:rgba(111,152,255,.14);color:#9DB8FF}
+.dc-u i.g{background:var(--s-card);color:var(--s-mut);border:1px solid var(--s-line)}
+html[data-theme=light][data-view=prof] .dc-u i:not(.g){background:rgba(47,107,255,.1);color:#2F6BFF}
+.dc-hd{display:flex;flex-direction:column;gap:6px;margin:4px 2px 14px}
+.dc-hd small{font:600 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--cvb,#6F98FF)}
+.dc-pv{height:220px;border-radius:18px;overflow:hidden;border:1px solid var(--s-line);background:var(--s-card);display:grid;place-items:center;color:var(--s-faint)}
+.dc-pv img{width:100%;height:100%;object-fit:cover;display:block}.dc-pv svg{width:40px;height:40px}
+.dc-pv span{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 13px/1.3 var(--font-body)}
+
 </style>
 
 </head>
@@ -4723,6 +4765,9 @@ html[data-theme=light] .nc-i .ac{background:#14161B;color:#fff}
     <div class="progress" id="progress" aria-hidden="true"><i></i></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="nbx" id="nbx" role="status" aria-live="polite"></div>
+    <div class="sxc" id="sxc" role="dialog" aria-label="Scan" aria-hidden="true"><video id="sxc-v" playsinline muted autoplay></video><div class="nocam" id="sxc-nc">Camera not available here. Choose a photo or a file below.</div><div class="sxc-fr" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="sxc-top"><button type="button" class="sxc-rb gl" data-sxcgo="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="sxc-tip gl" id="sxc-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9Z"/></svg>Fit the document in the frame</span><button type="button" class="sxc-rb gl" data-sxcgo="info" aria-label="About Scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg></button></div>
+      <div class="sxc-bot"><div class="sxc-types" id="sxc-types" role="group" aria-label="What are you scanning?"></div><div class="sxc-row"><button type="button" class="sxc-sb gl" data-sxcgo="img" aria-label="Choose photo or screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="9.5" r="1.6"/><path d="m5 17 4.5-4.5 3 3 2.5-2.5L19.5 17"/></svg></button><button type="button" class="sxc-shut" data-sxcgo="shoot" aria-label="Scan"><i></i></button><button type="button" class="sxc-sb gl" data-sxcgo="file" aria-label="Choose file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8Z"/><path d="M14 3.5V8h4.5"/></svg></button></div></div><div class="fl"></div></div>
     <div class="sheet ij-tsheet" id="sh-nx" role="dialog" aria-label="RYSEON" aria-hidden="true"><div class="grab"></div><div class="ij-tsh nx-sh" id="nx-sh"></div></div>
     <div class="scrim" id="scrim"></div>
 
@@ -6042,6 +6087,7 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
       '<div class="pf-who"><b>'+(P.first||P.last?'<span>'+e((P.first||'').trim())+'</span><span>'+e((P.last||'').trim())+window.ryseVB()+'</span>':e(fullName()))+'</b><span class="c"><span class="cn">'+e(P.club?P.club.name:rT('No current club'))+'</span>'+clubBadge(1)+'</span>'+(sub?'<span class="m">'+e(sub)+'</span>':'')+((age!==null||cty)?'<span class="m">'+e([age!==null?rT('Age {n}',{n:age}):'',cty].filter(Boolean).join(' · '))+(cty&&ctyFlag()?'<span class="pf-cfl wv" title="'+e(cty)+'">'+waveFlag(ctyFlag(),'')+'</span>':'')+'</span>':'')+'</div></div>'+
       '<button class="pf-edit" type="button" data-pg="player">'+e(rT('Edit profile'))+'</button>'+phoneNudge()+
       '<button class="pf-level" type="button" data-home="level"><span><small>'+e(rT('Athlete level'))+'</small><b>'+e(rT(LV[lv]))+'</b></span><span class="r"><span class="ladder" aria-hidden="true">'+LV.map(function(_,k){return '<i'+(k<=lv?' class="on"':'')+'></i>'}).join('')+'</span>'+(lv<4?'<span>'+e(rT('Next · {level}',{level:rT(LV[lv+1])}))+'</span>':'')+'</span></button>';
+    h+=window.ryseDocsRow();   /* Scanned documents — as high as possible in Settings (Ivan, 24 Dec) */
     h+=sGroup('Player',[sRow({pg:'player',ic:'user',l:'Player profile'}),sRow({pg:'dev',ic:'dev',l:'Development profile'}),sRow({pg:'club',ic:'club',l:'Club & position',v:P.club?P.club.name:''})]);
     /* Membership comes right after Player (Ivan, 24 Oct): one card with the plan on top and Invite & Earn as its footer; Premium below */
     h+=memCard()+(P.ambition==='already-pro'?'<div class="pf-gap"></div>'+sGroup('',[sRow({pg:'membership',ic:'star',l:'RYSEON Premium',sub:rT('My clips, My news, Public opinion'),v:P.premium?rT('Active'):'£24.90'})]):'');
@@ -7624,9 +7670,11 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
   function sxSrcHTML(){ var e=SE(); return '<div class="sx-src">'+[['cam',SXI.cam,'Take photo',''],['img',SXI.img,'Choose photo or screenshot',''],['file',SXI.doc,'Choose file','PDF or image']].map(function(r){ return '<button type="button" data-sxsrc="'+r[0]+'"><span class="ic">'+r[1]+'</span><span class="t"><b>'+e(rT(r[2]))+'</b>'+(r[3]?'<small>'+e(rT(r[3]))+'</small>':'')+'</span></button>' }).join('')+'</div>' }
   function sxRender(){ var e=SE(), b=$('sx-body'), s=SX.step, sh=$('sh-sx'), h='';
     sh.classList.toggle('tall',s==='review'); sh.setAttribute('data-step',s);
-    if(s==='intro'){ h='<div class="sx-hd"><span class="sx-badge">'+SXI.scan+'</span><h3>'+e(rT('Scan with AI'))+'</h3><p>'+e(rT('Turn schedules, screenshots and documents into RYSEON data in seconds.'))+'</p></div>'+
-        '<div class="sx-ex">'+[[SXI.cal,'Match schedule','Scan a monthly or season match schedule — RYSEON prepares the matches for your calendar.'],[SXI.week,'Training schedule','Scan your weekly training plan from the coach or club — RYSEON prepares the sessions.'],[SXI.doc,'Screenshots & documents','Scan supported football information — RYSEON shows what it can add.']].map(function(r){ return '<div><span class="ic">'+r[0]+'</span><span class="t"><b>'+e(rT(r[1]))+'</b><small>'+e(rT(r[2]))+'</small></span></div>' }).join('')+'</div>'+
-        sxSrcHTML()+(SX.fromInfo?'':'<button type="button" class="sx-dont" id="sx-dont" aria-pressed="'+(!!SX.dont)+'"><span class="ck">'+SXI.ck+'</span>'+e(rT('Don’t show this message again'))+'</button>') }
+    if(s==='intro'){ h='<div class="sx-hd"><span class="sx-badge">'+SXI.scan+'</span><h3>'+e(rT('Scan with AI'))+'</h3><p>'+e(rT('Photograph anything about your football and your health. RYSEON reads it and puts it in the right place.'))+'</p></div>'+
+        '<div class="sx-ex">'+[[SXI.gym,'Training plans','Weekly or monthly sessions → Calendar'],[SXI.cal,'Match schedules','Fixtures and kick-off times → Calendar'],[SXI.drop,'Blood tests','Lab results → private documents'],[SXI.steth,'Doctor & physio reports','Injury notes, treatment plans → private documents'],[SXI.plate,'Nutrition plans','From your nutritionist → private documents'],[SXI.doc,'Any other document','Certificates, test results — anything useful']].map(function(r){ return '<div><span class="ic">'+r[0]+'</span><span class="t"><b>'+e(rT(r[1]))+'</b><small>'+e(rT(r[2]))+'</small></span></div>' }).join('')+'</div>'+
+        '<p class="sx-ben">'+SXI.spark+'<span>'+e(rT('The more you scan, the better RYSEON plans your nutrition, training and recovery.'))+'</span></p>'+
+        '<button class="lt-save" type="button" data-sxgo="first">'+e(rT(SX.fromInfo?'Back to scanner':'Scan first document'))+'</button>'+
+        (SX.fromInfo?'':'<button type="button" class="sx-dont" id="sx-dont" aria-pressed="'+(!!SX.dont)+'"><span class="ck">'+SXI.ck+'</span>'+e(rT('Don’t show this message again'))+'</button>') }
     else if(s==='source'){ h='<div class="sx-top"><h3>'+e(rT('Scan'))+'</h3><button type="button" class="sx-i" data-sxgo="info" aria-label="'+e(rT('About Scan'))+'">'+SXI.q+'</button></div><p class="sx-sub">'+e(rT('Photograph a schedule or import a screenshot or file — from WhatsApp, email, a club app or a PDF.'))+'</p>'+
         sxSrcHTML()+
         '<p class="sx-priv">'+SXI.lock+'<span>'+e(rT('Your scans stay private. Nothing is shared with your club or anyone else.'))+'</span></p>'+
@@ -7639,13 +7687,19 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
         '<div class="sx-bar"><span>'+e(rT('{n} selected',{n:on.length}))+'</span><button type="button" data-sxgo="all">'+e(rT(all?'Deselect all':'Select all'))+'</button></div>'+
         '<div class="sx-list">'+L.map(sxRow).join('')+'</div>'+
         '<div class="sx-foot"><button class="lt-save" type="button" data-sxgo="add"'+(on.length?'':' disabled')+'>'+e(SX.kind==='match'?rTp('Add {n} matches',on.length):rT('Add to calendar'))+'</button><button class="btn btn-quiet" type="button" data-sxgo="close">'+e(rT('Cancel'))+'</button></div>' }
+    else if(s==='doc'){ var X=SX.doc, T=SXDT[X.k];
+      h='<div class="sx-rh"><small><i></i>'+e(rT(T.n))+' · '+e(rT('read by RYSEON AI'))+'</small><h3>'+e(rT(X.title))+'</h3><p>'+e(docFmt(X.date,{day:'numeric',month:'long',year:'numeric'}))+'</p></div>'+
+        (SX.img?'<div class="sx-dpv"><img src="'+SX.img+'" alt=""></div>':'')+
+        '<div class="sx-ex"><div><span class="ic">'+SVG(SI[T.ic])+'</span><span class="t"><b>'+e(rT(T.row[0]))+'</b><small>'+e(rT(T.row[1]))+'</small></span></div><div><span class="ic">'+SXI.spark+'</span><span class="t"><b>'+e(rT('RYSEON will use it for'))+'</b><small>'+e(X.used.length?X.used.map(function(u){ return rT(u) }).join(' · '):rT('Stored for reference'))+'</small></span></div></div>'+
+        '<p class="sx-priv">'+SXI.lock+'<span>'+e(rT('Saved privately in Profile → Scanned documents. Not shared with your club or coach unless you allow it. RYSEON gives advice, never a diagnosis.'))+'</span></p>'+
+        '<div class="sx-foot"><button class="lt-save" type="button" data-sxgo="dsave">'+e(rT('Save to Scanned documents'))+'</button><button class="btn btn-quiet" type="button" data-sxgo="close">'+e(rT('Cancel'))+'</button></div>' }
+    else if(s==='docdone'){ h='<div class="sx-res"><span class="sx-badge ok">'+SXI.ok+'</span><h3>'+e(rT('Saved privately'))+'</h3><p>'+e(rT('Find it in Profile → Scanned documents.'))+'</p></div><button class="lt-save" type="button" data-sxgo="docs">'+e(rT('View documents'))+'</button><button class="btn btn-quiet" type="button" data-sxgo="close">'+e(rT('Done'))+'</button>' }
     else if(s==='done'){ var D=SX.added||[];
       h='<div class="sx-res"><span class="sx-badge ok">'+SXI.ok+'</span><h3>'+e(rT('Added to RYSEON'))+'</h3><p>'+e(rT('Added to your calendar: {items}.',{items:sxCounts(D).join(' · ')}))+'</p></div><button class="lt-save" type="button" data-sxgo="cal">'+e(rT('View calendar'))+'</button><button class="btn btn-quiet" type="button" data-sxgo="close">'+e(rT('Done'))+'</button>' }
     b.innerHTML=h }
   function sxGo(step){ SX.step=step; SX.edit=-1; sxRender(); if(!$('sh-sx').classList.contains('on')) openSheet('sh-sx') }
-  window.ryseScan=function(){ SX.dont=false; SX.fromInfo=false; sxGo(sxIntroOff()?'source':'intro') };
-  function sxPicked(f){ if(SX.img){ try{ URL.revokeObjectURL(SX.img) }catch(_){} } SX.img=f&&/^image\//.test(f.type)?URL.createObjectURL(f):''; sxGo('analysing');
-    setTimeout(function(){ if(SX.step!=='analysing') return; var k=window.ryseScanDemo; if(k==='none'){ sxGo('none'); return } SX.kind=k; SX.items=sxDemo(k); sxGo('review') },1900) }
+  window.ryseScan=function(){ SX.dont=false; SX.fromInfo=false; if(sxIntroOff()) sxcOpen(); else sxGo('intro') };
+  function sxPicked(f){ sxcClose(); var u=f&&/^image\//.test(f.type)?URL.createObjectURL(f):''; if(!u){ sxScanned(''); return } sxThumb(u,function(d){ try{ URL.revokeObjectURL(u) }catch(_){} sxScanned(d) }) }
   ['cam','img','file'].forEach(function(k){ var inp=document.createElement('input'); inp.type='file'; inp.hidden=true; inp.id='sx-in-'+k; inp.accept=k==='file'?'image/*,application/pdf':'image/*'; if(k==='cam') inp.setAttribute('capture','environment');
     inp.addEventListener('change',function(){ var f=this.files&&this.files[0]; this.value=''; if(f) sxPicked(f) }); $('sh-sx').appendChild(inp) });
   window.ryseScanSample=function(){ sxPicked(null) };
@@ -7667,12 +7721,83 @@ function countryName(n){ if(!n)return n; var c=RYSE_ISO2[n];
     if(g==='understood'){ if(SX.dont) sxSetIntroOff(true); SX.fromInfo=false; sxGo('source'); return }
     if(g==='notnow'||g==='close'){ closeSheet(); return }
     if(g==='info'){ SX.fromInfo=true; sxGo('intro'); return }
-    if(g==='again'){ sxGo('source'); return }
+    if(g==='again'){ sxcOpen(); return }
+    if(g==='first'){ if(SX.dont) sxSetIntroOff(true); SX.fromInfo=false; sxcOpen(); return }
+    if(g==='dsave'){ var X=SX.doc; sxThumb(SX.img||'data:,',function(th){ docsAll().unshift({id:'d'+Date.now(),k:X.k,title:X.title,date:X.date,src:X.src,used:X.used,img:th||''}); nxSave(); sxGo('docdone') }); return }
+    if(g==='docs'){ closeSheet(); setTimeout(function(){ window.ryseSettings('docs') },300); return }
     if(g==='all'){ var A=!SX.items.every(function(x){ return x.on }); SX.items.forEach(function(x){ x.on=A; if(x.dup) x.dupAct=A?'add':'keep' }); sxRender(); return }
     if(g==='add'){ if(sxOn().length) sxSave(); return }
     if(g==='cal'){ var k=SX.first; closeSheet(); setTimeout(function(){ if(k) window.ryseCalAt(k) },300); return } });
   document.addEventListener('click',function(ev){ var b=ev.target.closest('[data-sxdemo],[data-sxreset]'); if(!b) return;
     if(b.dataset.sxdemo){ window.ryseScanDemo=b.dataset.sxdemo; document.querySelectorAll('[data-sxdemo]').forEach(function(x){ x.setAttribute('aria-pressed',x===b) }) } else { sxSetIntroOff(false); toast('Scan intro will show again') } });
+  /* ===================== Scan with AI V2 (Ivan, 24 Dec — designs 1A, 2A, 3C) =====================
+     + → Scan: intro (once, unless switched off) → camera with glass document-type buttons → RYSEON reads the scan.
+     Trainings and matches go to the Calendar (the photo is not kept). Blood tests, health and other documents are saved privately in
+     Profile → Scanned documents and used by RYSEON AI for nutrition, training and recovery advice — never a diagnosis, never shared
+     without permission. Prototype: reading the document is simulated; the real reading is the backend's job. */
+  SI.nDoc='<path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8Z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 15.5h4"/>';
+  SI.nScan='<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 9.5h8M8 12.5h8M8 15.5h5"/>';
+  SI.nSteth='<path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v2a4.5 4.5 0 0 0 9 0v-2"/><circle cx="19" cy="10.5" r="2"/>';
+  var SVG=function(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>' };
+  SXI.drop=SVG(SI.nDrop); SXI.steth=SVG(SI.nSteth); SXI.plate=SVG(SI.nPlate); SXI.spark=SVG(SI.nSpark); SXI.x=SVG('<path d="M6 6l12 12M18 6 6 18"/>');
+  var SXDT={blood:{n:'Blood test',ic:'nDrop',title:'Blood test',row:['Full blood count','14 values read'],used:['Nutrition','Recovery','Training load']},
+    health:{n:'Health document',ic:'nSteth',title:'Doctor’s report',row:['Report read','2 pages'],used:['Recovery','Training']},
+    nutr:{n:'Nutrition plan',ic:'nPlate',title:'Nutrition plan',row:['Plan read','Meals and targets'],used:['Nutrition']},
+    other:{n:'Document',ic:'nDoc',title:'Document',row:['Text read','1 page'],used:[]}};
+  var SXC={type:(function(){ try{ return localStorage.getItem('ryse-scan-type')||'training' }catch(_){ return 'training' } })(),stream:null};
+  var SXCT=[['training','Training'],['match','Match'],['blood','Blood test'],['health','Health document'],['other','Other']];
+  function sxcTypes(){ var e=SE(); $('sxc-types').innerHTML=SXCT.map(function(t){ return '<button type="button" class="gl" data-sxct="'+t[0]+'" aria-pressed="'+(SXC.type===t[0])+'">'+e(rT(t[1]))+'</button>' }).join('') }
+  function sxcOpen(){ var c=$('sxc'); if(!c) return; try{ closeSheet(true) }catch(_){} sxcTypes(); c.classList.add('on'); c.setAttribute('aria-hidden','false'); sxcStart();
+    var a=c.querySelector('[aria-pressed=true]'); if(a) a.scrollIntoView({inline:'center',block:'nearest'}) }
+  function sxcStart(){ var c=$('sxc'), v=$('sxc-v'); c.classList.remove('nc');
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ c.classList.add('nc'); return }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false}).then(function(s){
+      if(!c.classList.contains('on')){ s.getTracks().forEach(function(t){ t.stop() }); return } SXC.stream=s; v.srcObject=s; v.setAttribute('playsinline',''); v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}) }).catch(function(){ c.classList.add('nc') }) }
+  function sxcStop(){ if(SXC.stream){ SXC.stream.getTracks().forEach(function(t){ t.stop() }); SXC.stream=null } var v=$('sxc-v'); if(v) v.srcObject=null }
+  function sxcClose(){ sxcStop(); var c=$('sxc'); if(c){ c.classList.remove('on'); c.setAttribute('aria-hidden','true') } }
+  function sxThumb(src,cb){ var im=new Image(); im.onload=function(){ var m=520, s=Math.min(1,m/Math.max(im.width,im.height)), cv=document.createElement('canvas'); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height); try{ cb(cv.toDataURL('image/jpeg',.7)) }catch(_){ cb('') } }; im.onerror=function(){ cb('') }; im.src=src }
+  function sxcShoot(){ var v=$('sxc-v'); if(!SXC.stream||!v.videoWidth){ $('sx-in-cam').click(); return }
+    var f=$('sxc').querySelector('.fl'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+    var m=1600, s=Math.min(1,m/Math.max(v.videoWidth,v.videoHeight)), cv=document.createElement('canvas'); cv.width=Math.round(v.videoWidth*s); cv.height=Math.round(v.videoHeight*s); cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+    var url=''; try{ url=cv.toDataURL('image/jpeg',.82) }catch(_){}
+    setTimeout(function(){ sxcClose(); sxScanned(url) },220) }
+  function sxScanned(img){ SX.img=img||''; SX.type=SXC.type; sxGo('analysing');
+    setTimeout(function(){ if(SX.step!=='analysing') return; if(window.ryseScanDemo==='none'){ sxGo('none'); return }
+      if(SX.type==='training'||SX.type==='match'){ SX.kind=SX.type==='match'?'match':'week'; SX.items=sxDemo(SX.kind); sxGo('review'); return }
+      var k=SX.type==='health'?'health':(SX.type==='blood'?'blood':'other'), T=SXDT[k];
+      SX.doc={k:k,title:T.title,date:sxYmd(new Date()),src:rT('Scanned with RYSEON'),used:T.used.slice()}; sxGo('doc') },1900) }
+  /* documents (sample set so the screen is never empty in the prototype) */
+  function docsAll(){ if(!P.docs){ P.docs=[
+      {id:'s1',k:'blood',title:'Blood test',date:'2026-12-18',src:'City Clinic',used:['Nutrition','Recovery'],sample:1},
+      {id:'s2',k:'health',title:'Physio report',date:'2026-12-02',src:'Hamstring rehab plan',used:['Recovery','Training'],sample:1},
+      {id:'s3',k:'nutr',title:'Nutrition plan',date:'2026-11-20',src:'Club nutritionist',used:['Nutrition'],sample:1},
+      {id:'s4',k:'blood',title:'Blood test',date:'2026-09-14',src:'City Clinic',used:['Nutrition'],sample:1},
+      {id:'s5',k:'health',title:'Doctor’s report',date:'2026-07-12',src:'Ankle check',used:['Recovery'],sample:1}] } return P.docs }
+  function docFmt(ymd,o){ var pr=ymd.split('-'), loc=RYSE_I18N.code==='sr-Latn'?'sr-Latn':RYSE_I18N.code, d=new Date(+pr[0],+pr[1]-1,+pr[2]); try{ return new Intl.DateTimeFormat(loc,o).format(d) }catch(_){ return new Intl.DateTimeFormat('en',o).format(d) } }
+  function docUsed(D){ var e=SE(); return '<span class="dc-u">'+(D.used&&D.used.length?D.used.map(function(u){ return '<i>'+e(rT(u))+'</i>' }).join(''):'<i class="g">'+e(rT('Stored only'))+'</i>')+'</span>' }
+  function docsSub(){ var L=docsAll(); if(!L.length) return rT('Blood tests, medical and other documents'); var d=L.slice().sort(function(a,b){ return a.date<b.date?1:-1 })[0]; return rT('Last: {doc} · {date}',{doc:rT(d.title),date:docFmt(d.date,{day:'numeric',month:'short'})}) }
+  window.ryseDocsRow=function(){ return sGroup('',[sRow({pg:'docs',ic:'nScan',l:'Scanned documents',sub:docsSub(),v:String(docsAll().length)})]) };
+  var DOCSEL=null;
+  PAGES.docs=function(){ var e=SE(), L=docsAll().slice().sort(function(a,b){ return a.date<b.date?1:-1 }), h=sNote(rT('Private. RYSEON AI uses these for your nutrition, training and recovery plans — never a diagnosis, never shared unless you allow it. Trainings and matches you scan are in your Calendar.'));
+    if(!L.length) h+='<div class="nc-e">'+e(rT('No documents yet. Tap the scan button to add your first one.'))+'</div>';
+    var g={}, order=[]; L.forEach(function(d){ var m=d.date.slice(0,7); if(!g[m]){ g[m]=[]; order.push(m) } g[m].push(d) });
+    order.forEach(function(m){ h+=sGroup(docFmt(m+'-01',{month:'long',year:'numeric'}),g[m].map(function(d){ return '<button type="button" class="st-row dc" data-docv="'+d.id+'">'+sI(SXDT[d.k]?SXDT[d.k].ic:'nDoc')+'<span class="t"><b>'+e(rT(d.title))+'</b><small>'+e(docFmt(d.date,{day:'numeric',month:'short',year:'numeric'})+' · '+d.src)+'</small>'+docUsed(d)+'</span>'+CHV+'</button>' })) });
+    return {t:'Scanned documents',right:'<button type="button" class="cv-bell" data-docscan aria-label="'+e(rT('Scan'))+'">'+sI('nScan')+'</button>',h:h} };
+  PAGES.docv=function(){ var e=SE(), d=docsAll().filter(function(x){ return x.id===DOCSEL })[0]; if(!d) return {t:'',h:''};
+    var h='<div class="dc-hd"><small>'+e(docFmt(d.date,{day:'numeric',month:'short',year:'numeric'})+' · '+d.src)+'</small></div>'+
+      '<div class="dc-pv">'+(d.img?'<img src="'+d.img+'" alt="'+e(rT(d.title))+'">':'<span>'+sI(SXDT[d.k]?SXDT[d.k].ic:'nDoc')+e(rT('Scanned page'))+'</span>')+'</div>'+
+      '<div class="st-cap">'+e(rT('RYSEON uses it for'))+'</div>'+docUsed(d);
+    h+=sGroup('Sharing',[sRow({ic:'privacy',l:'Shared with',v:rT('Only you'),nochev:true})]);
+    h+=sGroup('',[sRow({act:'docdel',ic:'nDoc',l:'Delete document',danger:true,nochev:true})]);
+    return {t:rT(d.title),h:h} };
+  document.addEventListener('click',function(ev){ var t;
+    if((t=ev.target.closest('#s21 [data-docscan]'))){ ev.stopPropagation(); window.ryseScan(); return }
+    if((t=ev.target.closest('#s21 [data-docv]'))){ ev.stopPropagation(); DOCSEL=t.dataset.docv; pushPage('docv'); return }
+    if((t=ev.target.closest('#s21 [data-sa="docdel"]'))){ ev.stopPropagation(); P.docs=docsAll().filter(function(x){ return x.id!==DOCSEL }); nxSave(); toast('Document deleted'); PG.pop(); renderPage(); return }
+    if((t=ev.target.closest('#sxc [data-sxct]'))){ SXC.type=t.dataset.sxct; try{ localStorage.setItem('ryse-scan-type',SXC.type) }catch(_){} sxcTypes(); return }
+    if((t=ev.target.closest('#sxc [data-sxcgo]'))){ var g=t.dataset.sxcgo;
+      if(g==='close'){ sxcClose(); return } if(g==='shoot'){ sxcShoot(); return } if(g==='img'||g==='file'){ $('sx-in-'+g).click(); return }
+      if(g==='info'){ sxcClose(); SX.fromInfo=true; sxGo('intro'); return } } },true);
   /* ---------- 3D body (shared): rotate · pinch-zoom · tap muscles / ligaments to select — used by Log injury, later Gym training and soreness ----------
      Geometry: Z-Anatomy (BodyParts3D) muscular system + limb ligaments + skin shell, CC BY-SA 4.0, simplified for RYSEON. three.js loads on demand from jsDelivr. */
   var B3={}; window.__b3=function(){ return B3 };
@@ -9186,7 +9311,7 @@ var RYSE_MAP={"coarse":{"step":1.5,"lon0":-169,"lat1":84,"ids":["304","124","643
    downloaded in the background first; only when it is fully on the phone, nobody is touching the screen and the
    language screen is showing, the app switches to it (in about a second, under the loading cover). The screen is never
    left frozen on an old page while a download runs, which made Continue look dead. */
-(function(){var B='1797850042',busy=0,touch=0,CN='ryseon-app',BASE=new URL('./',location.href).href;
+(function(){var B='1798112367',busy=0,touch=0,CN='ryseon-app',BASE=new URL('./',location.href).href;
   addEventListener('pointerdown',function(){touch=Date.now()},true);addEventListener('touchstart',function(){touch=Date.now()},{capture:true,passive:true});
   try{ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready }).then(function(){ return cachedB() }).then(function(cb){ if(!cb) setTimeout(function(){ prefetch(B) },3000) }).catch(function(){}) }) }catch(_){}
   function safe(){ var L=document.getElementById('sLang'); return Date.now()-touch>4000&&L&&!L.classList.contains('is-hidden')&&!L.classList.contains('is-leaving')&&!window.__ryseQ&&!document.hidden }
